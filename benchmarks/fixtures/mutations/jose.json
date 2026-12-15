@@ -1,0 +1,332 @@
+{
+  "repo": "jose",
+  "mutations": [
+    {
+      "id": "override-missing-keyword",
+      "category": "classes-oop",
+      "description": "Remove override modifier from code property under noImplicitOverride (TS4114)",
+      "edits": [
+        {
+          "file": "src/util/errors.ts",
+          "find": "  override code: JOSEErrorCode | (string & {}) = 'ERR_JWKS_MULTIPLE_MATCHING_KEYS'",
+          "replace": "  code: JOSEErrorCode | (string & {}) = 'ERR_JWKS_MULTIPLE_MATCHING_KEYS'"
+        }
+      ]
+    },
+    {
+      "id": "override-not-in-base",
+      "category": "classes-oop",
+      "description": "Add override on nonexistent base member (TS4113)",
+      "edits": [
+        {
+          "file": "src/util/errors.ts",
+          "find": "  override code: JOSEErrorCode | (string & {}) = 'ERR_JWKS_MULTIPLE_MATCHING_KEYS'",
+          "replace": "  override code: JOSEErrorCode | (string & {}) = 'ERR_JWKS_MULTIPLE_MATCHING_KEYS'\n  override nonexistentMember = 1"
+        }
+      ]
+    },
+    {
+      "id": "unused-label-strict",
+      "category": "strictness",
+      "description": "Add unused label on loop under allowUnusedLabels: false (TS7028)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "  for (const header of headers) {",
+          "replace": "  unusedOuter: for (const header of headers) {"
+        }
+      ]
+    },
+    {
+      "id": "unreachable-code-strict",
+      "category": "strictness",
+      "description": "Add unreachable statement after return under allowUnreachableCode: false (TS7027)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "  return true\n}",
+          "replace": "  return true\n  const afterReturn = 1\n  void afterReturn\n}"
+        }
+      ]
+    },
+    {
+      "id": "verbatim-module-syntax",
+      "category": "modules-imports",
+      "description": "Drop `type` keyword on type-only namespace import under verbatimModuleSyntax (TS1484)",
+      "edits": [
+        {
+          "file": "src/jws/compact/sign.ts",
+          "find": "import type * as types from '../../types.d.ts'",
+          "replace": "import * as types from '../../types.d.ts'"
+        }
+      ]
+    },
+    {
+      "id": "erasable-syntax-enum",
+      "category": "strictness",
+      "description": "Add non-erasable enum under erasableSyntaxOnly: true (TS1294)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(",
+          "replace": "enum NonErasable { A = 1 }\nvoid NonErasable\nexport function assertNotSet("
+        }
+      ]
+    },
+    {
+      "id": "no-implicit-returns",
+      "category": "nullability-narrowing",
+      "description": "Drop return in one branch of helper under noImplicitReturns (TS7030)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "  return true\n}",
+          "replace": "  if (parameters.size >= 0) return true\n}"
+        }
+      ]
+    },
+    {
+      "id": "no-unused-parameter",
+      "category": "strictness",
+      "description": "Reference nothing from parameter under noUnusedParameters (TS6133)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: string): void {",
+          "replace": "export function assertNotSet(value: unknown, name: string, extra?: number): void {"
+        }
+      ]
+    },
+    {
+      "id": "no-unused-local",
+      "category": "strictness",
+      "description": "Declare unused local const under noUnusedLocals (TS6133)",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/jws/compact/sign.ts",
+          "find": "    assertNotSet(this.#protectedHeader, 'setProtectedHeader')",
+          "replace": "    const unusedLocal = 42\n    assertNotSet(this.#protectedHeader, 'setProtectedHeader')"
+        }
+      ]
+    },
+    {
+      "id": "definite-assignment-private",
+      "category": "classes-oop",
+      "description": "Remove definite assignment `!` on uninitialized private field #protectedHeader (TS2564)",
+      "edits": [
+        {
+          "file": "src/jws/compact/sign.ts",
+          "find": "  #protectedHeader!: types.CompactJWSHeaderParameters",
+          "replace": "  #protectedHeader: types.CompactJWSHeaderParameters"
+        }
+      ]
+    },
+    {
+      "id": "this-return-mismatch",
+      "category": "classes-oop",
+      "description": "Return {} instead of `this` from fluent method returning `this` (TS2322)",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/jws/compact/sign.ts",
+          "find": "    this.#protectedHeader = protectedHeader\n    return this",
+          "replace": "    this.#protectedHeader = protectedHeader\n    return {}"
+        }
+      ]
+    },
+    {
+      "id": "nodenext-missing-extension",
+      "category": "modules-imports",
+      "description": "Omit .js extension in relative import under NodeNext (TS2835)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "import { decode } from '../util/base64url.js'",
+          "replace": "import { decode } from '../util/base64url'"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-validate-param",
+      "category": "cross-file-export",
+      "description": "Change exported assertNotSet name parameter from string to number (breaks callers across repo)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: string): void {",
+          "replace": "export function assertNotSet(value: unknown, name: number): void {"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-key-descriptor",
+      "category": "cross-file-export",
+      "description": "Remove subtle property from KeyDescriptor interface (breaks JWS/JWE registries & key.ts)",
+      "edits": [
+        {
+          "file": "src/lib/key_descriptor.ts",
+          "find": "  subtle: { name: string; hash?: string; namedCurve?: string; length?: number }\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "id": "async-return-type-mismatch",
+      "category": "functions-async",
+      "description": "Return number from async sign(): Promise<string> (TS2322)",
+      "edits": [
+        {
+          "file": "src/jws/compact/sign.ts",
+          "find": "    return createCompactSignature(this.#payload, this.#protectedHeader, options?.crit, key, () => {\n      throw new TypeError('use the flattened module for creating JWS with b64: false')\n    })",
+          "replace": "    void createCompactSignature\n    void key\n    void options\n    return 123"
+        }
+      ]
+    },
+    {
+      "id": "type-predicate-wrong-return",
+      "category": "nullability-narrowing",
+      "description": "Return string from type predicate function isObject(): input is T (TS2322)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "  return prototype === null || Object.getPrototypeOf(prototype) === null",
+          "replace": "  return String(prototype === null)"
+        }
+      ]
+    },
+    {
+      "id": "switch-fallthrough-strict",
+      "category": "control-flow",
+      "description": "Non-empty switch case falling through under noFallthroughCasesInSwitch (TS7029)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: string): void {",
+          "replace": "export function assertNotSet(value: unknown, name: string): void {\n  switch (name) {\n    case 'a':\n      void value\n    case 'b':\n      break\n  }"
+        }
+      ]
+    },
+    {
+      "id": "satisfies-type-mismatch",
+      "category": "satisfies",
+      "description": "Value fails satisfies type check (TS1360)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: string): void {",
+          "replace": "export function assertNotSet(value: unknown, name: string): void {\n  const _sat = { count: 'bad' } satisfies { count: number }\n  void _sat"
+        }
+      ]
+    },
+    {
+      "id": "satisfies-excess-property",
+      "category": "satisfies",
+      "description": "Excess property inside satisfies object literal (TS1360 / TS2353)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: string): void {",
+          "replace": "export function assertNotSet(value: unknown, name: string): void {\n  const _sat = { count: 1, extra: true } satisfies { count: number }\n  void _sat"
+        }
+      ]
+    },
+    {
+      "id": "discriminated-union-exhaustiveness",
+      "category": "discriminated-unions",
+      "description": "Unhandled variant assigned to never in exhaustive switch (TS2322)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: string): void {",
+          "replace": "type _Shape = { kind: 'a'; a: number } | { kind: 'b'; b: string } | { kind: 'c'; c: boolean }\nfunction _checkExhaustive(s: _Shape): number {\n  switch (s.kind) {\n    case 'a': return s.a\n    case 'b': return s.b.length\n    default: {\n      const _never: never = s\n      return _never\n    }\n  }\n}\nvoid _checkExhaustive\nexport function assertNotSet(value: unknown, name: string): void {"
+        }
+      ]
+    },
+    {
+      "id": "abstract-class-instantiate",
+      "category": "classes-abstract",
+      "description": "Instantiate an abstract class directly (TS2511)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: string): void {",
+          "replace": "abstract class _AbsBase { abstract run(): number }\nconst _inst = new _AbsBase()\nvoid _inst\nexport function assertNotSet(value: unknown, name: string): void {"
+        }
+      ]
+    },
+    {
+      "id": "abstract-method-unimplemented",
+      "category": "classes-abstract",
+      "description": "Concrete subclass fails to implement inherited abstract method (TS2515)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: string): void {",
+          "replace": "abstract class _AbsBase { abstract run(): number }\nclass _SubImpl extends _AbsBase {}\nvoid _SubImpl\nexport function assertNotSet(value: unknown, name: string): void {"
+        }
+      ]
+    },
+    {
+      "id": "template-literal-type-mismatch",
+      "category": "template-literals",
+      "description": "Assign string not matching template literal pattern `/${string}` (TS2322)",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: string): void {",
+          "replace": "export function assertNotSet(value: unknown, name: string): void {\n  const _route: `/${string}` = 'no-leading-slash'\n  void _route"
+        }
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "id": "s1-atomic-this",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/jws/compact/sign.ts",
+          "find": "    this.#protectedHeader = protectedHeader\n    return this",
+          "replace": "    this.#protectedHeader = protectedHeader\n    return {}"
+        }
+      ]
+    },
+    {
+      "id": "s2-second-file",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "  for (const header of headers) {",
+          "replace": "  unusedOuter: for (const header of headers) {"
+        }
+      ]
+    },
+    {
+      "id": "s3-export-break",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: string): void {",
+          "replace": "export function assertNotSet(value: unknown, name: number): void {"
+        }
+      ]
+    },
+    {
+      "id": "s4-revert-export",
+      "edits": [
+        {
+          "file": "src/lib/validate.ts",
+          "find": "export function assertNotSet(value: unknown, name: number): void {",
+          "replace": "export function assertNotSet(value: unknown, name: string): void {"
+        }
+      ]
+    },
+    {
+      "id": "s5-restore-all",
+      "restore_all": true,
+      "atomic": true
+    }
+  ]
+}

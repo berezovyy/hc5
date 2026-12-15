@@ -1,0 +1,197 @@
+{
+  "repo": "defu",
+  "mutations": [
+    {
+      "id": "expect-type-property-mismatch",
+      "category": "conditional-generics",
+      "description": "Change expectTypeOf target property type from string to number (breaks expect-type generic)",
+      "edits": [
+        {
+          "file": "test/defu.test.ts",
+          "find": "expectTypeOf(result).toMatchTypeOf<{ a: string; d: string }>();",
+          "replace": "expectTypeOf(result).toMatchTypeOf<{ a: number; d: string }>();"
+        }
+      ]
+    },
+    {
+      "id": "expect-type-nested-mismatch",
+      "category": "conditional-generics",
+      "description": "Break nested recursive MergeObjects assertion in expectTypeOf",
+      "edits": [
+        {
+          "file": "test/defu.test.ts",
+          "find": "expectTypeOf(result).toMatchTypeOf<{ a: { b: string; d: string } }>();",
+          "replace": "expectTypeOf(result).toMatchTypeOf<{ a: { b: string; d: number } }>();"
+        }
+      ]
+    },
+    {
+      "id": "expect-type-array-concat-mismatch",
+      "category": "conditional-generics",
+      "description": "Expect number[] for merged string[] array property",
+      "edits": [
+        {
+          "file": "test/defu.test.ts",
+          "find": "expectTypeOf(result).toMatchTypeOf<{ array: string[] }>();",
+          "replace": "expectTypeOf(result).toMatchTypeOf<{ array: number[] }>();"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-isplainobject-return-break",
+      "category": "cross-file-exports",
+      "description": "Change isPlainObject return type from boolean to string",
+      "edits": [
+        {
+          "file": "src/_utils.ts",
+          "find": "export function isPlainObject(value: unknown): boolean {",
+          "replace": "export function isPlainObject(value: unknown): string {"
+        }
+      ]
+    },
+    {
+      "id": "in-operator-unguarded-unknown",
+      "category": "narrowing-in",
+      "description": "Remove typeof value !== 'object' guard before Symbol.iterator in value (TS2322 / TS18046)",
+      "edits": [
+        {
+          "file": "src/_utils.ts",
+          "find": "  if (value === null || typeof value !== \"object\") {\n    return false;\n  }",
+          "replace": "  void value;"
+        }
+      ]
+    },
+    {
+      "id": "merger-callback-wrong-arg-type",
+      "category": "generics-callbacks",
+      "description": "Pass number instead of string for namespace argument to merger",
+      "edits": [
+        {
+          "file": "src/defu.ts",
+          "find": "    if (merger && merger(object, key, value, namespace)) {",
+          "replace": "    if (merger && merger(object, key, value, 123)) {"
+        }
+      ]
+    },
+    {
+      "id": "wrong-arg-count-recursive-defu",
+      "category": "functions-arity",
+      "description": "Pass extra 5th argument to _defu() recursive call (TS2554)",
+      "edits": [
+        {
+          "file": "src/defu.ts",
+          "find": "    return _defu(baseObject, {}, namespace, merger);",
+          "replace": "    return _defu(baseObject, {}, namespace, merger, true);"
+        }
+      ]
+    },
+    {
+      "id": "missing-return-value-isplainobject",
+      "category": "functions-return",
+      "description": "Remove final return true in isPlainObject(): boolean (TS2366)",
+      "edits": [
+        {
+          "file": "src/_utils.ts",
+          "find": "  return true;\n}",
+          "replace": "}"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-merger-return-void-break",
+      "category": "cross-file-types",
+      "description": "Change Merger parameter namespace from string to number breaking defu.ts",
+      "edits": [
+        {
+          "file": "src/types.ts",
+          "find": "  namespace: string,\n) => any;",
+          "replace": "  namespace: number,\n) => any;"
+        }
+      ]
+    },
+    {
+      "id": "class-constructor-arg-mismatch",
+      "category": "classes-ctor",
+      "description": "Pass number to Test(public value: string) constructor (TS2345)",
+      "edits": [
+        {
+          "file": "test/defu.test.ts",
+          "find": "const result = defu({ test: new Test(\"a\") }, { test: new Test(\"b\") });",
+          "replace": "const result = defu({ test: new Test(123) }, { test: new Test(\"b\") });"
+        }
+      ]
+    },
+    {
+      "id": "date-constructor-invalid-arg",
+      "category": "lib-dom",
+      "description": "Pass boolean to new Date(...) constructor (TS2769)",
+      "edits": [
+        {
+          "file": "test/defu.test.ts",
+          "find": "const date1 = new Date(\"2020-01-01\");",
+          "replace": "const date1 = new Date(true);"
+        }
+      ]
+    },
+    {
+      "id": "non-iterable-for-of-test",
+      "category": "iteration",
+      "description": "Iterate over number instead of nonObject array in test (TS2488)",
+      "edits": [
+        {
+          "file": "test/defu.test.ts",
+          "find": "    for (const val of nonObject) {",
+          "replace": "    for (const val of 42) {"
+        }
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "id": "s1-atomic-test",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "test/defu.test.ts",
+          "find": "const date1 = new Date(\"2020-01-01\");",
+          "replace": "const date1 = new Date(true);"
+        }
+      ]
+    },
+    {
+      "id": "s2-src-body",
+      "edits": [
+        {
+          "file": "src/defu.ts",
+          "find": "    if (merger && merger(object, key, value, namespace)) {",
+          "replace": "    if (merger && merger(object, key, value, 123)) {"
+        }
+      ]
+    },
+    {
+      "id": "s3-types-break",
+      "edits": [
+        {
+          "file": "src/types.ts",
+          "find": "  namespace: string,\n) => any;",
+          "replace": "  namespace: number,\n) => any;"
+        }
+      ]
+    },
+    {
+      "id": "s4-revert-types",
+      "edits": [
+        {
+          "file": "src/types.ts",
+          "find": "  namespace: number,\n) => any;",
+          "replace": "  namespace: string,\n) => any;"
+        }
+      ]
+    },
+    {
+      "id": "s5-restore-all",
+      "restore_all": true,
+      "atomic": true
+    }
+  ]
+}

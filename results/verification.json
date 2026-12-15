@@ -1,0 +1,4067 @@
+{
+  "environment": {
+    "macos": "26.6.2",
+    "chip": "Apple M5 Pro",
+    "sha256": {
+      "hc5": "9bbd7c3892e5767d918af740df5b4c6c51ca57e95f35815877c12c5a80960f27",
+      "tsc": "a82f731365ad69d5c4c15f5e18fba4584bf3b7b839960172a76c3462b5114bf2",
+      "bun": "0a2237cdcfa0d16ef501d9acca9f0026309ef348bea7393a64e8d1e3609565cc",
+      "tsrs": "770720ce8c37e812e5e77b73daad1a1384145b04808a1b00070a3741199c4fa4",
+      "projects.json": "b69de5a84fe3902a38ebc321430c9700a4378e46e43bf6f113e08ccdb2d5f22e",
+      "package-lock.json": "ac96179f4028b4ea1faa5e1284198772e7fa869e6c455c945d7abb2bd7eb1bc8"
+    }
+  },
+  "projects": {
+    "croner": [
+      {
+        "kind": "baseline",
+        "id": "baseline",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "string-literal-union-typo",
+        "ts7": {
+          "count": 1,
+          "sha256": "b3f0d010330e7f059057f6a643c3357649b496c1c4064b92baefe302b9fe242f"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "afd84353bdee097522a68307f00733917cf94c21921d89691432916566dc1007"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "afd84353bdee097522a68307f00733917cf94c21921d89691432916566dc1007"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/pattern.ts(89,5): error TS2322: Type '\"4-part\" | CronMode' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'. Did you mean '\"5-part\"'?\n",
+          "hc5": "src/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n",
+          "fast": "src/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n"
+        },
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "fixed-time-rule-union-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "347a9a73b3c43b0d8d51ec001aefc0874eca48197301643020fbaff0753354af"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "c367bd33180e8461751f059dc7878a9716838095ba4b8ad56da6825ebe9718ab"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "c367bd33180e8461751f059dc7878a9716838095ba4b8ad56da6825ebe9718ab"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/pattern.ts(92,5): error TS2322: Type '\"always\" | CronFixedTimeRule' is not assignable to type 'CronFixedTimeRule'.\n  Type '\"always\"' is not assignable to type 'CronFixedTimeRule'.\n",
+          "hc5": "src/pattern.ts(92,5): error TS2322: Type '\"always\" | \"no-wildcard\" | \"single-value\"' is not assignable to type 'CronFixedTimeRule'.\n  Type '\"always\"' is not assignable to type 'CronFixedTimeRule'.\n",
+          "fast": "src/pattern.ts(92,5): error TS2322: Type '\"always\" | \"no-wildcard\" | \"single-value\"' is not assignable to type 'CronFixedTimeRule'.\n  Type '\"always\"' is not assignable to type 'CronFixedTimeRule'.\n"
+        },
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "definite-assignment-class-field",
+        "ts7": {
+          "count": 1,
+          "sha256": "46dc981daf90472a2feeef1f48bf21d94962dc3458ed873852a057059f3cb642"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "46dc981daf90472a2feeef1f48bf21d94962dc3458ed873852a057059f3cb642"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "46dc981daf90472a2feeef1f48bf21d94962dc3458ed873852a057059f3cb642"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "private-member-external-access",
+        "ts7": {
+          "count": 1,
+          "sha256": "bb08f45ea4c545b47330cd0397d1c21ff1a82f4d5c0078949906037dcb5031a5"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "bb08f45ea4c545b47330cd0397d1c21ff1a82f4d5c0078949906037dcb5031a5"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "bb08f45ea4c545b47330cd0397d1c21ff1a82f4d5c0078949906037dcb5031a5"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "const-reassignment",
+        "ts7": {
+          "count": 1,
+          "sha256": "4afaf05c90025bdda33e686e5b0ff87db92c299859ba50a76a806d2e3f7b3cec"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "4afaf05c90025bdda33e686e5b0ff87db92c299859ba50a76a806d2e3f7b3cec"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "4afaf05c90025bdda33e686e5b0ff87db92c299859ba50a76a806d2e3f7b3cec"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "arithmetic-operand-type-error",
+        "ts7": {
+          "count": 1,
+          "sha256": "9519a9a58653ca62c7ece3a0dbc483e2774de2e96c2820394d6e0858664948cc"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "9519a9a58653ca62c7ece3a0dbc483e2774de2e96c2820394d6e0858664948cc"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "9519a9a58653ca62c7ece3a0dbc483e2774de2e96c2820394d6e0858664948cc"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "default-param-type-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "80213bd709ad85c3938b4bea243054760e2df284ae9c20d0a9f5a51d02f2394e"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "80213bd709ad85c3938b4bea243054760e2df284ae9c20d0a9f5a51d02f2394e"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "80213bd709ad85c3938b4bea243054760e2df284ae9c20d0a9f5a51d02f2394e"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "return-type-mismatch-calendar",
+        "ts7": {
+          "count": 1,
+          "sha256": "438088bc9dfc637f4152f62b7ff8e358a4b5951832ab55b50a386b4a86972af3"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "438088bc9dfc637f4152f62b7ff8e358a4b5951832ab55b50a386b4a86972af3"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "438088bc9dfc637f4152f62b7ff8e358a4b5951832ab55b50a386b4a86972af3"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "type-predicate-not-assignable-to-param",
+        "ts7": {
+          "count": 1,
+          "sha256": "64e9efe356368872f02adc0ae514d212c3757243353331082a8397ccf997a201"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "64e9efe356368872f02adc0ae514d212c3757243353331082a8397ccf997a201"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "64e9efe356368872f02adc0ae514d212c3757243353331082a8397ccf997a201"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "non-iterable-for-of",
+        "ts7": {
+          "count": 1,
+          "sha256": "6be45a242060083f3deff3293a5918903a982e94c295a8ba1709a2b39c435be0"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "6be45a242060083f3deff3293a5918903a982e94c295a8ba1709a2b39c435be0"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "6be45a242060083f3deff3293a5918903a982e94c295a8ba1709a2b39c435be0"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "interface-property-required-break",
+        "ts7": {
+          "count": 2,
+          "sha256": "31882e1895a1dc84220f4790b22dfdf9e0ea617e0ae0c20ad983678571b68bd8"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "31882e1895a1dc84220f4790b22dfdf9e0ea617e0ae0c20ad983678571b68bd8"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "31882e1895a1dc84220f4790b22dfdf9e0ea617e0ae0c20ad983678571b68bd8"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-utctime-return-break",
+        "ts7": {
+          "count": 4,
+          "sha256": "ceabf5d0c157ff3afe73fb3f91bc909ed6dfe753da25a239f03b84ee95b467ab"
+        },
+        "hc5": {
+          "count": 4,
+          "sha256": "ceabf5d0c157ff3afe73fb3f91bc909ed6dfe753da25a239f03b84ee95b467ab"
+        },
+        "fast": {
+          "count": 4,
+          "sha256": "ceabf5d0c157ff3afe73fb3f91bc909ed6dfe753da25a239f03b84ee95b467ab"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-cronmode-narrow-break",
+        "ts7": {
+          "count": 6,
+          "sha256": "cdea8e155408ab73db00711b2793d6aaf367c13047a65c2aaf550d345d02f06a"
+        },
+        "hc5": {
+          "count": 6,
+          "sha256": "62c2d4e3af0eae3c32b2dc99a086fdc78960ba326a142148c00e9fd9c2031bdb"
+        },
+        "fast": {
+          "count": 6,
+          "sha256": "62c2d4e3af0eae3c32b2dc99a086fdc78960ba326a142148c00e9fd9c2031bdb"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/croner.ts(269,11): error TS2322: Type '\"auto\"' is not assignable to type 'CronMode | undefined'.\nsrc/options.ts(197,3): error TS2322: Type '\"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode | undefined'.\n  Type '\"auto\"' is not assignable to type 'CronMode | undefined'.\nsrc/options.ts(211,86): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"auto\" | CronMode' is not assignable to type 'CronMode'.\n  Type '\"auto\"' is not assignable to type 'CronMode'.\nsrc/pattern.ts(145,9): error TS2367: This comparison appears to be unintentional because the types 'CronMode' and '\"auto\"' have no overlap.\nsrc/pattern.ts(277,12): error TS2678: Type '\"auto\"' is not comparable to type 'CronMode'.\n",
+          "hc5": "src/croner.ts(269,11): error TS2322: Type '\"auto\"' is not assignable to type 'CronMode | undefined'.\nsrc/options.ts(197,3): error TS2322: Type '\"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode | undefined'.\n  Type '\"auto\"' is not assignable to type 'CronMode | undefined'.\nsrc/options.ts(211,86): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"auto\"' is not assignable to type 'CronMode'.\nsrc/pattern.ts(145,9): error TS2367: This comparison appears to be unintentional because the types 'CronMode' and '\"auto\"' have no overlap.\nsrc/pattern.ts(277,12): error TS2678: Type '\"auto\"' is not comparable to type 'CronMode'.\n",
+          "fast": "src/croner.ts(269,11): error TS2322: Type '\"auto\"' is not assignable to type 'CronMode | undefined'.\nsrc/options.ts(197,3): error TS2322: Type '\"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode | undefined'.\n  Type '\"auto\"' is not assignable to type 'CronMode | undefined'.\nsrc/options.ts(211,86): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"auto\"' is not assignable to type 'CronMode'.\nsrc/pattern.ts(145,9): error TS2367: This comparison appears to be unintentional because the types 'CronMode' and '\"auto\"' have no overlap.\nsrc/pattern.ts(277,12): error TS2678: Type '\"auto\"' is not comparable to type 'CronMode'.\n"
+        },
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-cronoptions-paused",
+        "ts7": {
+          "count": 2,
+          "sha256": "a57baba69c4573ef2c7f0bd2625421048fecad3faaaab3e9fae16450f62bff7b"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "a57baba69c4573ef2c7f0bd2625421048fecad3faaaab3e9fae16450f62bff7b"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "a57baba69c4573ef2c7f0bd2625421048fecad3faaaab3e9fae16450f62bff7b"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "missing-ts-extension-import",
+        "ts7": {
+          "count": 1,
+          "sha256": "1c357bbaf46127cfc9eec255b9348d0196c03e20107f9b6609bd90b2dcc81c19"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "1c357bbaf46127cfc9eec255b9348d0196c03e20107f9b6609bd90b2dcc81c19"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "1c357bbaf46127cfc9eec255b9348d0196c03e20107f9b6609bd90b2dcc81c19"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "tsconfig-no-unused-locals-toggle",
+        "ts7": {
+          "count": 1,
+          "sha256": "951e1ee3ace983976ae632bca5abc6bca7360e496839ec9e5b172ef9f3a8e7ff"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "951e1ee3ace983976ae632bca5abc6bca7360e496839ec9e5b172ef9f3a8e7ff"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "951e1ee3ace983976ae632bca5abc6bca7360e496839ec9e5b172ef9f3a8e7ff"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "readonly-getter-assign",
+        "ts7": {
+          "count": 1,
+          "sha256": "87ea230284b7b01ff169ef02e557958cf1d1f402f374f8734936c7686fbe877d"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "87ea230284b7b01ff169ef02e557958cf1d1f402f374f8734936c7686fbe877d"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "87ea230284b7b01ff169ef02e557958cf1d1f402f374f8734936c7686fbe877d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "this-before-super-derived",
+        "ts7": {
+          "count": 1,
+          "sha256": "0c8cb2f1a6e38cdbab2c9689af3e1b78f0f131c2b74e05fef4f4ff29db4e1968"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "0c8cb2f1a6e38cdbab2c9689af3e1b78f0f131c2b74e05fef4f4ff29db4e1968"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "0c8cb2f1a6e38cdbab2c9689af3e1b78f0f131c2b74e05fef4f4ff29db4e1968"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "in-operator-primitive-rhs",
+        "ts7": {
+          "count": 1,
+          "sha256": "f41a5129342bc7b82f317ac418504497092718df170c0de1d34a14575901ee89"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "f41a5129342bc7b82f317ac418504497092718df170c0de1d34a14575901ee89"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "f41a5129342bc7b82f317ac418504497092718df170c0de1d34a14575901ee89"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "async-missing-return-branch",
+        "ts7": {
+          "count": 1,
+          "sha256": "cd5239261b6da985d1b5fb35e07a0995b36e66f1cbcf7b524a432ddfe226ba1a"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "cd5239261b6da985d1b5fb35e07a0995b36e66f1cbcf7b524a432ddfe226ba1a"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "cd5239261b6da985d1b5fb35e07a0995b36e66f1cbcf7b524a432ddfe226ba1a"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "for-await-non-async-iterable",
+        "ts7": {
+          "count": 1,
+          "sha256": "4e2747a00b3d53bf959799befefbeb1eddad4b2c96addbd03d02753b2cac5e0b"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "4e2747a00b3d53bf959799befefbeb1eddad4b2c96addbd03d02753b2cac5e0b"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "4e2747a00b3d53bf959799befefbeb1eddad4b2c96addbd03d02753b2cac5e0b"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "generator-yield-wrong-type",
+        "ts7": {
+          "count": 1,
+          "sha256": "0073dbfe33b15902f9eadf03819004255f9bf17c7f1432802723a3bd5669eda5"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "0073dbfe33b15902f9eadf03819004255f9bf17c7f1432802723a3bd5669eda5"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "0073dbfe33b15902f9eadf03819004255f9bf17c7f1432802723a3bd5669eda5"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "this-parameter-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "3ca0444cb3a98882dc37ddf8ebbe9b3fba447f5328206802ebeb50b4c5ef161e"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "3ca0444cb3a98882dc37ddf8ebbe9b3fba447f5328206802ebeb50b4c5ef161e"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "3ca0444cb3a98882dc37ddf8ebbe9b3fba447f5328206802ebeb50b4c5ef161e"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "overload-no-match-call",
+        "ts7": {
+          "count": 1,
+          "sha256": "be8d8537803e44079dfe45fc8622774f44839de4cd90f1a42d06e36a533df3e1"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "be8d8537803e44079dfe45fc8622774f44839de4cd90f1a42d06e36a533df3e1"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "be8d8537803e44079dfe45fc8622774f44839de4cd90f1a42d06e36a533df3e1"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "enum-nominal-incompatibility",
+        "ts7": {
+          "count": 1,
+          "sha256": "87ec00d6ff60ea296e3676f265fc8f19e8f69877b995f3284ff6930d7c6584e5"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "87ec00d6ff60ea296e3676f265fc8f19e8f69877b995f3284ff6930d7c6584e5"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "87ec00d6ff60ea296e3676f265fc8f19e8f69877b995f3284ff6930d7c6584e5"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "union-of-functions-call-intersection-params",
+        "ts7": {
+          "count": 1,
+          "sha256": "0d8ffd30cfab1b4585ca0a8cd1d974e95d753ccd8a0bce7b76c626c1e0301d4d"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "0d8ffd30cfab1b4585ca0a8cd1d974e95d753ccd8a0bce7b76c626c1e0301d4d"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "0d8ffd30cfab1b4585ca0a8cd1d974e95d753ccd8a0bce7b76c626c1e0301d4d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "conditional-rest-tuple-widening-false-positive-guard",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s1-atomic-literal",
+        "ts7": {
+          "count": 1,
+          "sha256": "b3f0d010330e7f059057f6a643c3357649b496c1c4064b92baefe302b9fe242f"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "afd84353bdee097522a68307f00733917cf94c21921d89691432916566dc1007"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "afd84353bdee097522a68307f00733917cf94c21921d89691432916566dc1007"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/pattern.ts(89,5): error TS2322: Type '\"4-part\" | CronMode' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'. Did you mean '\"5-part\"'?\n",
+          "hc5": "src/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n",
+          "fast": "src/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n"
+        }
+      },
+      {
+        "kind": "sequence",
+        "id": "s2-second-file",
+        "ts7": {
+          "count": 2,
+          "sha256": "6099e7c8e23e3eaaa3530f930ae1f72c050eb9150eadf65f479862cf643be183"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "80bac65688b6716adb97a183feb624f4f621b8375174a45e985a32bd54e58ebf"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "80bac65688b6716adb97a183feb624f4f621b8375174a45e985a32bd54e58ebf"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | CronMode' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'. Did you mean '\"5-part\"'?\n",
+          "hc5": "src/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n",
+          "fast": "src/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n"
+        }
+      },
+      {
+        "kind": "sequence",
+        "id": "s3-cross-file-interface",
+        "ts7": {
+          "count": 4,
+          "sha256": "5fbdfe38f740b3bfe353391ca5d08d721804334db59137b50607273a2c3b3d4f"
+        },
+        "hc5": {
+          "count": 4,
+          "sha256": "381f51c97804aee2269cfc3c8bc9ff48b38244a64ea94f6b7fc0dff5a5976ca3"
+        },
+        "fast": {
+          "count": 4,
+          "sha256": "381f51c97804aee2269cfc3c8bc9ff48b38244a64ea94f6b7fc0dff5a5976ca3"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/describe.ts(100,14): error TS2741: Property 'missingRequiredPhrase' is missing in type '{ everyMinute: string; everySecond: string; everyXMinutes: (s: number) => string; everyXSeconds: (s: number) => string; everyXHours: (s: number) => string; everyXMonths: (s: number) => string; ... 27 more ...; monthNames: string[]; }' but required in type 'CronDescribeLanguage'.\nsrc/describe.ts(153,14): error TS2741: Property 'missingRequiredPhrase' is missing in type '{ everyMinute: string; everySecond: string; everyXMinutes: (s: number) => string; everyXSeconds: (s: number) => string; everyXHours: (s: number) => string; everyXMonths: (s: number) => string; ... 27 more ...; monthNames: string[]; }' but required in type 'CronDescribeLanguage'.\nsrc/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | CronMode' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'. Did you mean '\"5-part\"'?\n",
+          "hc5": "src/describe.ts(100,14): error TS2741: Property 'missingRequiredPhrase' is missing in type '{ everyMinute: string; everySecond: string; everyXMinutes: (s: number) => string; everyXSeconds: (s: number) => string; everyXHours: (s: number) => string; everyXMonths: (s: number) => string; ... 27 more ...; monthNames: string[]; }' but required in type 'CronDescribeLanguage'.\nsrc/describe.ts(153,14): error TS2741: Property 'missingRequiredPhrase' is missing in type '{ everyMinute: string; everySecond: string; everyXMinutes: (s: number) => string; everyXSeconds: (s: number) => string; everyXHours: (s: number) => string; everyXMonths: (s: number) => string; ... 27 more ...; monthNames: string[]; }' but required in type 'CronDescribeLanguage'.\nsrc/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n",
+          "fast": "src/describe.ts(100,14): error TS2741: Property 'missingRequiredPhrase' is missing in type '{ everyMinute: string; everySecond: string; everyXMinutes: (s: number) => string; everyXSeconds: (s: number) => string; everyXHours: (s: number) => string; everyXMonths: (s: number) => string; ... 27 more ...; monthNames: string[]; }' but required in type 'CronDescribeLanguage'.\nsrc/describe.ts(153,14): error TS2741: Property 'missingRequiredPhrase' is missing in type '{ everyMinute: string; everySecond: string; everyXMinutes: (s: number) => string; everyXSeconds: (s: number) => string; everyXHours: (s: number) => string; everyXMonths: (s: number) => string; ... 27 more ...; monthNames: string[]; }' but required in type 'CronDescribeLanguage'.\nsrc/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n"
+        }
+      },
+      {
+        "kind": "sequence",
+        "id": "s4-revert-interface",
+        "ts7": {
+          "count": 2,
+          "sha256": "6099e7c8e23e3eaaa3530f930ae1f72c050eb9150eadf65f479862cf643be183"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "80bac65688b6716adb97a183feb624f4f621b8375174a45e985a32bd54e58ebf"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "80bac65688b6716adb97a183feb624f4f621b8375174a45e985a32bd54e58ebf"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | CronMode' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'. Did you mean '\"5-part\"'?\n",
+          "hc5": "src/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n",
+          "fast": "src/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n"
+        }
+      },
+      {
+        "kind": "sequence",
+        "id": "s5-add-new-file-with-error",
+        "ts7": {
+          "count": 3,
+          "sha256": "0da68f0a6985c0e136bc78ef47967da5a7f3295e2294889860e18176adcd8ac8"
+        },
+        "hc5": {
+          "count": 3,
+          "sha256": "0a68e40e79d2b199712048b7288fa3b39f3407651b487e78d77c120424f29571"
+        },
+        "fast": {
+          "count": 3,
+          "sha256": "0a68e40e79d2b199712048b7288fa3b39f3407651b487e78d77c120424f29571"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/helpers/_planted_temp.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.\nsrc/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | CronMode' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'. Did you mean '\"5-part\"'?\n",
+          "hc5": "src/helpers/_planted_temp.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.\nsrc/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n",
+          "fast": "src/helpers/_planted_temp.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.\nsrc/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n"
+        }
+      },
+      {
+        "kind": "sequence",
+        "id": "s6-delete-new-file",
+        "ts7": {
+          "count": 2,
+          "sha256": "6099e7c8e23e3eaaa3530f930ae1f72c050eb9150eadf65f479862cf643be183"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "80bac65688b6716adb97a183feb624f4f621b8375174a45e985a32bd54e58ebf"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "80bac65688b6716adb97a183feb624f4f621b8375174a45e985a32bd54e58ebf"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | CronMode' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'. Did you mean '\"5-part\"'?\n",
+          "hc5": "src/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n",
+          "fast": "src/helpers/calendar.ts(28,3): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/pattern.ts(89,5): error TS2322: Type '\"4-part\" | \"5-or-6-parts\" | \"5-part\" | \"6-or-7-parts\" | \"6-part\" | \"7-part\" | \"auto\"' is not assignable to type 'CronMode'.\n  Type '\"4-part\"' is not assignable to type 'CronMode'.\n"
+        }
+      },
+      {
+        "kind": "sequence",
+        "id": "s7-restore-all",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      }
+    ],
+    "defu": [
+      {
+        "kind": "baseline",
+        "id": "baseline",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "expect-type-property-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "108b8be8daf7c6e36923c5e3dcc14ff251c67364d1b595dedd52220daff5e650"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "108b8be8daf7c6e36923c5e3dcc14ff251c67364d1b595dedd52220daff5e650"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "108b8be8daf7c6e36923c5e3dcc14ff251c67364d1b595dedd52220daff5e650"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "expect-type-nested-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "2d71c391789d6748e627492a2c4b142516e6515df301d71996ce4d103635e657"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "2d71c391789d6748e627492a2c4b142516e6515df301d71996ce4d103635e657"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "2d71c391789d6748e627492a2c4b142516e6515df301d71996ce4d103635e657"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "expect-type-array-concat-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "9acb3dd68a4ae40f1fcad9bbc582c2b5b49a3ac9f948a7f930a9129bb8ef007e"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "9acb3dd68a4ae40f1fcad9bbc582c2b5b49a3ac9f948a7f930a9129bb8ef007e"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "9acb3dd68a4ae40f1fcad9bbc582c2b5b49a3ac9f948a7f930a9129bb8ef007e"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-isplainobject-return-break",
+        "ts7": {
+          "count": 5,
+          "sha256": "c73f5b35ad888715b8644f5b00c465b958a80afe0db2040f602ade0dd807a493"
+        },
+        "hc5": {
+          "count": 5,
+          "sha256": "c73f5b35ad888715b8644f5b00c465b958a80afe0db2040f602ade0dd807a493"
+        },
+        "fast": {
+          "count": 5,
+          "sha256": "c73f5b35ad888715b8644f5b00c465b958a80afe0db2040f602ade0dd807a493"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "in-operator-unguarded-unknown",
+        "ts7": {
+          "count": 2,
+          "sha256": "fcb666e4179d0ad61891805e29fc91c8f82574e9ee7c0ffe8c1edff196639b41"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "fcb666e4179d0ad61891805e29fc91c8f82574e9ee7c0ffe8c1edff196639b41"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "fcb666e4179d0ad61891805e29fc91c8f82574e9ee7c0ffe8c1edff196639b41"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "merger-callback-wrong-arg-type",
+        "ts7": {
+          "count": 1,
+          "sha256": "0750ca195935a65ab46c321b04e4e11f812826b1fe2d34b7ac8b234aa133ef00"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "0750ca195935a65ab46c321b04e4e11f812826b1fe2d34b7ac8b234aa133ef00"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "0750ca195935a65ab46c321b04e4e11f812826b1fe2d34b7ac8b234aa133ef00"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "wrong-arg-count-recursive-defu",
+        "ts7": {
+          "count": 1,
+          "sha256": "1be0f87deec19f5b4f6cc56b3a62aedf5f31140776e1912ec0daa5b86db5d06f"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "1be0f87deec19f5b4f6cc56b3a62aedf5f31140776e1912ec0daa5b86db5d06f"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "1be0f87deec19f5b4f6cc56b3a62aedf5f31140776e1912ec0daa5b86db5d06f"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "missing-return-value-isplainobject",
+        "ts7": {
+          "count": 1,
+          "sha256": "fc8d752502908560c906ce0c31a854a84b826e46ae86c8343e417e51976745c6"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "fc8d752502908560c906ce0c31a854a84b826e46ae86c8343e417e51976745c6"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "fc8d752502908560c906ce0c31a854a84b826e46ae86c8343e417e51976745c6"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-merger-return-void-break",
+        "ts7": {
+          "count": 1,
+          "sha256": "aa1c46976dc720d50d8095a0a43354c9d040c77faf116422786420ef13f84d09"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "aa1c46976dc720d50d8095a0a43354c9d040c77faf116422786420ef13f84d09"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "aa1c46976dc720d50d8095a0a43354c9d040c77faf116422786420ef13f84d09"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "class-constructor-arg-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "7e736970de2c1b22927da9ac8c74311f8fe78c062fc871920a65962bb4cce4dd"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "7e736970de2c1b22927da9ac8c74311f8fe78c062fc871920a65962bb4cce4dd"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "7e736970de2c1b22927da9ac8c74311f8fe78c062fc871920a65962bb4cce4dd"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "date-constructor-invalid-arg",
+        "ts7": {
+          "count": 1,
+          "sha256": "e1d527e0bf8623b44bdda900b03a87c05ece6ccc2f7ad8f6e59e0fbae838df8e"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e1d527e0bf8623b44bdda900b03a87c05ece6ccc2f7ad8f6e59e0fbae838df8e"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e1d527e0bf8623b44bdda900b03a87c05ece6ccc2f7ad8f6e59e0fbae838df8e"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "non-iterable-for-of-test",
+        "ts7": {
+          "count": 1,
+          "sha256": "76330168582313183711a6e4cc1d2422fc730c46d0f493cd3ff63119047ba445"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "76330168582313183711a6e4cc1d2422fc730c46d0f493cd3ff63119047ba445"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "76330168582313183711a6e4cc1d2422fc730c46d0f493cd3ff63119047ba445"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s1-atomic-test",
+        "ts7": {
+          "count": 1,
+          "sha256": "e1d527e0bf8623b44bdda900b03a87c05ece6ccc2f7ad8f6e59e0fbae838df8e"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e1d527e0bf8623b44bdda900b03a87c05ece6ccc2f7ad8f6e59e0fbae838df8e"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e1d527e0bf8623b44bdda900b03a87c05ece6ccc2f7ad8f6e59e0fbae838df8e"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s2-src-body",
+        "ts7": {
+          "count": 2,
+          "sha256": "9a348f4cf02c428a90175b78722943bb9f507730a4acc8a5a806dc4c154daaf0"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "9a348f4cf02c428a90175b78722943bb9f507730a4acc8a5a806dc4c154daaf0"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "9a348f4cf02c428a90175b78722943bb9f507730a4acc8a5a806dc4c154daaf0"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s3-types-break",
+        "ts7": {
+          "count": 1,
+          "sha256": "e1d527e0bf8623b44bdda900b03a87c05ece6ccc2f7ad8f6e59e0fbae838df8e"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e1d527e0bf8623b44bdda900b03a87c05ece6ccc2f7ad8f6e59e0fbae838df8e"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e1d527e0bf8623b44bdda900b03a87c05ece6ccc2f7ad8f6e59e0fbae838df8e"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s4-revert-types",
+        "ts7": {
+          "count": 2,
+          "sha256": "9a348f4cf02c428a90175b78722943bb9f507730a4acc8a5a806dc4c154daaf0"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "9a348f4cf02c428a90175b78722943bb9f507730a4acc8a5a806dc4c154daaf0"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "9a348f4cf02c428a90175b78722943bb9f507730a4acc8a5a806dc4c154daaf0"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s5-restore-all",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      }
+    ],
+    "jose": [
+      {
+        "kind": "baseline",
+        "id": "baseline",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "override-missing-keyword",
+        "ts7": {
+          "count": 1,
+          "sha256": "c1f991f72940fd1175f93b603b46a9ff87df2051a34e13b0ab17908473b673dc"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "c1f991f72940fd1175f93b603b46a9ff87df2051a34e13b0ab17908473b673dc"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "c1f991f72940fd1175f93b603b46a9ff87df2051a34e13b0ab17908473b673dc"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "override-not-in-base",
+        "ts7": {
+          "count": 1,
+          "sha256": "26705dc9a7c9717beabba286dd87abecaac3648057684f08c481cba226c5e9cd"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "26705dc9a7c9717beabba286dd87abecaac3648057684f08c481cba226c5e9cd"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "26705dc9a7c9717beabba286dd87abecaac3648057684f08c481cba226c5e9cd"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "unused-label-strict",
+        "ts7": {
+          "count": 1,
+          "sha256": "d258d015a595e6b10669b551a13ff7d44ad0d37fae707c7f336194cd15d9e734"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "d258d015a595e6b10669b551a13ff7d44ad0d37fae707c7f336194cd15d9e734"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "d258d015a595e6b10669b551a13ff7d44ad0d37fae707c7f336194cd15d9e734"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "unreachable-code-strict",
+        "ts7": {
+          "count": 1,
+          "sha256": "70376f00a63f363ee0accf641ae305ccdfdeac62d4300e18f1c8be7c2cef86dd"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "70376f00a63f363ee0accf641ae305ccdfdeac62d4300e18f1c8be7c2cef86dd"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "70376f00a63f363ee0accf641ae305ccdfdeac62d4300e18f1c8be7c2cef86dd"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "verbatim-module-syntax",
+        "ts7": {
+          "count": 1,
+          "sha256": "da459c458a5d243c15c286942dc1f5f21d1297cc4f8fd23a58790281db379f77"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "da459c458a5d243c15c286942dc1f5f21d1297cc4f8fd23a58790281db379f77"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "da459c458a5d243c15c286942dc1f5f21d1297cc4f8fd23a58790281db379f77"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "erasable-syntax-enum",
+        "ts7": {
+          "count": 1,
+          "sha256": "ba29ad3873b8d178a5aebabb7976c584b03f441044c0990b13ce14eea7bb6922"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "ba29ad3873b8d178a5aebabb7976c584b03f441044c0990b13ce14eea7bb6922"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "ba29ad3873b8d178a5aebabb7976c584b03f441044c0990b13ce14eea7bb6922"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "no-implicit-returns",
+        "ts7": {
+          "count": 1,
+          "sha256": "861847726560ab090b79052d44c3bf3bc13632da38fcaf270b662f014d21e394"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "861847726560ab090b79052d44c3bf3bc13632da38fcaf270b662f014d21e394"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "861847726560ab090b79052d44c3bf3bc13632da38fcaf270b662f014d21e394"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "no-unused-parameter",
+        "ts7": {
+          "count": 1,
+          "sha256": "ab9d9698bf23480958366755b1b24cc9e55f1d7169eee9ab11d8ab62b055ad20"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "ab9d9698bf23480958366755b1b24cc9e55f1d7169eee9ab11d8ab62b055ad20"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "ab9d9698bf23480958366755b1b24cc9e55f1d7169eee9ab11d8ab62b055ad20"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "no-unused-local",
+        "ts7": {
+          "count": 1,
+          "sha256": "5f0b26b94a7318aa15a760048243f1507220b42b3ff33984e951486f8ce95876"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "5f0b26b94a7318aa15a760048243f1507220b42b3ff33984e951486f8ce95876"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "5f0b26b94a7318aa15a760048243f1507220b42b3ff33984e951486f8ce95876"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "definite-assignment-private",
+        "ts7": {
+          "count": 1,
+          "sha256": "c704c4e8dabfd1a7aaf4f34814769d8b418a69a6948a75be5cfa8e967852aea8"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "c704c4e8dabfd1a7aaf4f34814769d8b418a69a6948a75be5cfa8e967852aea8"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "c704c4e8dabfd1a7aaf4f34814769d8b418a69a6948a75be5cfa8e967852aea8"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "this-return-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "4b324fb0aee6e558570b249f6b2e6dee65c8573c02d325ff282e44c610436627"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "4b324fb0aee6e558570b249f6b2e6dee65c8573c02d325ff282e44c610436627"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "4b324fb0aee6e558570b249f6b2e6dee65c8573c02d325ff282e44c610436627"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "nodenext-missing-extension",
+        "ts7": {
+          "count": 1,
+          "sha256": "40c02f4a57e002622509f4041fe71898f6f0729eb8dbc32c728d341fad6b1723"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "40c02f4a57e002622509f4041fe71898f6f0729eb8dbc32c728d341fad6b1723"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "40c02f4a57e002622509f4041fe71898f6f0729eb8dbc32c728d341fad6b1723"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-validate-param",
+        "ts7": {
+          "count": 24,
+          "sha256": "d1c8429ed865be988cefe4e89655b39e4d434f6c3d547d09693a9690fffe2be9"
+        },
+        "hc5": {
+          "count": 24,
+          "sha256": "d1c8429ed865be988cefe4e89655b39e4d434f6c3d547d09693a9690fffe2be9"
+        },
+        "fast": {
+          "count": 24,
+          "sha256": "d1c8429ed865be988cefe4e89655b39e4d434f6c3d547d09693a9690fffe2be9"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-key-descriptor",
+        "ts7": {
+          "count": 22,
+          "sha256": "ac19ccacc15fbb1f49271ec98a3c5467a0300392aa19ade0b7b5487bec49cf23"
+        },
+        "hc5": {
+          "count": 22,
+          "sha256": "ac19ccacc15fbb1f49271ec98a3c5467a0300392aa19ade0b7b5487bec49cf23"
+        },
+        "fast": {
+          "count": 22,
+          "sha256": "ac19ccacc15fbb1f49271ec98a3c5467a0300392aa19ade0b7b5487bec49cf23"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "async-return-type-mismatch",
+        "ts7": {
+          "count": 2,
+          "sha256": "bf504fcc398d6752f804495dbb977812a4943f6c54ad8d7aa163a1fa097f7415"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "bf504fcc398d6752f804495dbb977812a4943f6c54ad8d7aa163a1fa097f7415"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "bf504fcc398d6752f804495dbb977812a4943f6c54ad8d7aa163a1fa097f7415"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "type-predicate-wrong-return",
+        "ts7": {
+          "count": 1,
+          "sha256": "ccb1de8e5a101d3e550cd9eb51f133510b9201accd97c989c2d50ec4db717ab8"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "ccb1de8e5a101d3e550cd9eb51f133510b9201accd97c989c2d50ec4db717ab8"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "ccb1de8e5a101d3e550cd9eb51f133510b9201accd97c989c2d50ec4db717ab8"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "switch-fallthrough-strict",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "satisfies-type-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "48129761d7bcb3fffc1238694398ade7a93a9bd4e7234c003ae7ba0b0dbf1a89"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "48129761d7bcb3fffc1238694398ade7a93a9bd4e7234c003ae7ba0b0dbf1a89"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "48129761d7bcb3fffc1238694398ade7a93a9bd4e7234c003ae7ba0b0dbf1a89"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "satisfies-excess-property",
+        "ts7": {
+          "count": 1,
+          "sha256": "2a3d7b6fb6493f247898c8267675c7e4c588e9e0923e518875b4960ecf265aad"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "2a3d7b6fb6493f247898c8267675c7e4c588e9e0923e518875b4960ecf265aad"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "2a3d7b6fb6493f247898c8267675c7e4c588e9e0923e518875b4960ecf265aad"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "discriminated-union-exhaustiveness",
+        "ts7": {
+          "count": 1,
+          "sha256": "87cfd3c6f0521b47f99a3ec732c994b395d0313841342a1579808bc9bb739b0d"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "87cfd3c6f0521b47f99a3ec732c994b395d0313841342a1579808bc9bb739b0d"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "87cfd3c6f0521b47f99a3ec732c994b395d0313841342a1579808bc9bb739b0d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "abstract-class-instantiate",
+        "ts7": {
+          "count": 1,
+          "sha256": "fae80e5837e89d0340193f1311bdda2b931214f98efdffcd82e9fcdd6a0f5d78"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "fae80e5837e89d0340193f1311bdda2b931214f98efdffcd82e9fcdd6a0f5d78"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "fae80e5837e89d0340193f1311bdda2b931214f98efdffcd82e9fcdd6a0f5d78"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "abstract-method-unimplemented",
+        "ts7": {
+          "count": 1,
+          "sha256": "c828de5ea6cab372ec20260e6913c06ebb43e7b545bb77876fea2c4e79c876ae"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "c828de5ea6cab372ec20260e6913c06ebb43e7b545bb77876fea2c4e79c876ae"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "c828de5ea6cab372ec20260e6913c06ebb43e7b545bb77876fea2c4e79c876ae"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "template-literal-type-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "a0588515f7ca202b48faa61859b0b1cf79c97a85585dd72e8265269b7a7e50ff"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "a0588515f7ca202b48faa61859b0b1cf79c97a85585dd72e8265269b7a7e50ff"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "a0588515f7ca202b48faa61859b0b1cf79c97a85585dd72e8265269b7a7e50ff"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s1-atomic-this",
+        "ts7": {
+          "count": 1,
+          "sha256": "4b324fb0aee6e558570b249f6b2e6dee65c8573c02d325ff282e44c610436627"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "4b324fb0aee6e558570b249f6b2e6dee65c8573c02d325ff282e44c610436627"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "4b324fb0aee6e558570b249f6b2e6dee65c8573c02d325ff282e44c610436627"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s2-second-file",
+        "ts7": {
+          "count": 2,
+          "sha256": "23263035c00d84b1eac8bb9bd3b55a5baee6075b072839626783565044f69a38"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "23263035c00d84b1eac8bb9bd3b55a5baee6075b072839626783565044f69a38"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "23263035c00d84b1eac8bb9bd3b55a5baee6075b072839626783565044f69a38"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s3-export-break",
+        "ts7": {
+          "count": 26,
+          "sha256": "8c71bf0105e7a7659d4950119de35d0244c2570c1fb11af4a39c9f23613d6ab2"
+        },
+        "hc5": {
+          "count": 26,
+          "sha256": "8c71bf0105e7a7659d4950119de35d0244c2570c1fb11af4a39c9f23613d6ab2"
+        },
+        "fast": {
+          "count": 26,
+          "sha256": "8c71bf0105e7a7659d4950119de35d0244c2570c1fb11af4a39c9f23613d6ab2"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s4-revert-export",
+        "ts7": {
+          "count": 2,
+          "sha256": "23263035c00d84b1eac8bb9bd3b55a5baee6075b072839626783565044f69a38"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "23263035c00d84b1eac8bb9bd3b55a5baee6075b072839626783565044f69a38"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "23263035c00d84b1eac8bb9bd3b55a5baee6075b072839626783565044f69a38"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s5-restore-all",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      }
+    ],
+    "ky": [
+      {
+        "kind": "baseline",
+        "id": "baseline",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "exact-optional-property-undefined",
+        "ts7": {
+          "count": 1,
+          "sha256": "eb00b3904907163df3fce61ed9882185442fb33f01bd3b76d53fbadbde44810b"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "eb00b3904907163df3fce61ed9882185442fb33f01bd3b76d53fbadbde44810b"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "eb00b3904907163df3fce61ed9882185442fb33f01bd3b76d53fbadbde44810b"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "override-missing-on-error-subclass",
+        "ts7": {
+          "count": 1,
+          "sha256": "e9504c047d3b66ecb4af6f7b91b54624fd974315478bf2612b5951af547d69fd"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e9504c047d3b66ecb4af6f7b91b54624fd974315478bf2612b5951af547d69fd"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e9504c047d3b66ecb4af6f7b91b54624fd974315478bf2612b5951af547d69fd"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "missing-super-call-in-derived-ctor",
+        "ts7": {
+          "count": 4,
+          "sha256": "47334ec6fa99761b20db1f26857cd410432c0ecfe55e120abaf16c198fead24c"
+        },
+        "hc5": {
+          "count": 4,
+          "sha256": "47334ec6fa99761b20db1f26857cd410432c0ecfe55e120abaf16c198fead24c"
+        },
+        "fast": {
+          "count": 4,
+          "sha256": "47334ec6fa99761b20db1f26857cd410432c0ecfe55e120abaf16c198fead24c"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "definite-assignment-class-field",
+        "ts7": {
+          "count": 1,
+          "sha256": "8d5a3d38f88b95a78b744b922ce299d60ce68dddac569d94764aaa97c4c606d6"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "8d5a3d38f88b95a78b744b922ce299d60ce68dddac569d94764aaa97c4c606d6"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "8d5a3d38f88b95a78b744b922ce299d60ce68dddac569d94764aaa97c4c606d6"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "readonly-property-mutation",
+        "ts7": {
+          "count": 1,
+          "sha256": "0a9b754571cf6b07c350e10d8a107527c21494b8df1b4e166f60b7a9e279bcc7"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "0a9b754571cf6b07c350e10d8a107527c21494b8df1b4e166f60b7a9e279bcc7"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "0a9b754571cf6b07c350e10d8a107527c21494b8df1b4e166f60b7a9e279bcc7"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "expect-equal-type-assertion-break",
+        "ts7": {
+          "count": 3,
+          "sha256": "ec217b4e9112f7f12aae03c7874557e85d25276f1a94ca49a03ca0e8ccba44b6"
+        },
+        "hc5": {
+          "count": 3,
+          "sha256": "ec217b4e9112f7f12aae03c7874557e85d25276f1a94ca49a03ca0e8ccba44b6"
+        },
+        "fast": {
+          "count": 3,
+          "sha256": "ec217b4e9112f7f12aae03c7874557e85d25276f1a94ca49a03ca0e8ccba44b6"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "readonly-const-tuple-push",
+        "ts7": {
+          "count": 1,
+          "sha256": "f4996e093750cb1296682b2ff21823badb01e586786ccf9b123404cd3455afda"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "f4996e093750cb1296682b2ff21823badb01e586786ccf9b123404cd3455afda"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "f4996e093750cb1296682b2ff21823badb01e586786ccf9b123404cd3455afda"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "missing-required-object-property",
+        "ts7": {
+          "count": 1,
+          "sha256": "e10dd93005a68697c0a4c5bec74bafb01176fc89fe44d319667dfc065e8f8d65"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e10dd93005a68697c0a4c5bec74bafb01176fc89fe44d319667dfc065e8f8d65"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e10dd93005a68697c0a4c5bec74bafb01176fc89fe44d319667dfc065e8f8d65"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "excess-property-in-object-literal",
+        "ts7": {
+          "count": 1,
+          "sha256": "9b230aaebf7697f8e3c26feea08957651f7c23f0b9699a6c64b5c9bc669c2e6a"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "9b230aaebf7697f8e3c26feea08957651f7c23f0b9699a6c64b5c9bc669c2e6a"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "9b230aaebf7697f8e3c26feea08957651f7c23f0b9699a6c64b5c9bc669c2e6a"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "async-return-type-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "cc32af03cd7e4797228c086ff44c19b68d0e914448773d5deafe17f9a2918153"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "cc32af03cd7e4797228c086ff44c19b68d0e914448773d5deafe17f9a2918153"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "cc32af03cd7e4797228c086ff44c19b68d0e914448773d5deafe17f9a2918153"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "type-predicate-not-assignable",
+        "ts7": {
+          "count": 1,
+          "sha256": "5a04872d571b4bc364198fb1a44141b080a1a3e59c8227f1f0ed085d1d7c97b1"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "5a04872d571b4bc364198fb1a44141b080a1a3e59c8227f1f0ed085d1d7c97b1"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "5a04872d571b4bc364198fb1a44141b080a1a3e59c8227f1f0ed085d1d7c97b1"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "unused-ts-expect-error",
+        "ts7": {
+          "count": 1,
+          "sha256": "7a1a157bb367ba3e6aa93dd098e516456a2b622b3a034fb369f6438241de1a59"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "7a1a157bb367ba3e6aa93dd098e516456a2b622b3a034fb369f6438241de1a59"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "7a1a157bb367ba3e6aa93dd098e516456a2b622b3a034fb369f6438241de1a59"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "non-overlapping-comparison",
+        "ts7": {
+          "count": 1,
+          "sha256": "3de1bd2320b3480617a7c8cabada1646a6ac1d927f49bcd0a669ce0aa7e21a81"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "3de1bd2320b3480617a7c8cabada1646a6ac1d927f49bcd0a669ce0aa7e21a81"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "3de1bd2320b3480617a7c8cabada1646a6ac1d927f49bcd0a669ce0aa7e21a81"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "nullish-abort-controller-unguarded",
+        "ts7": {
+          "count": 1,
+          "sha256": "5f41b91049b2da7ed2e8c4370ceb93bfc3e8fd38eba54b0680d4664d60e0cc65"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "5f41b91049b2da7ed2e8c4370ceb93bfc3e8fd38eba54b0680d4664d60e0cc65"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "5f41b91049b2da7ed2e8c4370ceb93bfc3e8fd38eba54b0680d4664d60e0cc65"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-export-return-break",
+        "ts7": {
+          "count": 3,
+          "sha256": "16a9277955639150b58b334d54b69364a683449533bc22dbfeeff9044fd891a5"
+        },
+        "hc5": {
+          "count": 3,
+          "sha256": "0cfb44396cf8b1f06895e6e46829f3db75604e1350d62243dfd036fbda16a3cf"
+        },
+        "fast": {
+          "count": 3,
+          "sha256": "0cfb44396cf8b1f06895e6e46829f3db75604e1350d62243dfd036fbda16a3cf"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "source/core/Ky.ts(516,4): error TS2322: Type 'number' is not assignable to type 'HttpMethod | undefined'.\nsource/utils/normalize.ts(7,70): error TS2322: Type 'string' is not assignable to type 'number'.\nsource/utils/normalize.ts(7,92): error TS2322: Type 'string' is not assignable to type 'number'.\n",
+          "hc5": "source/core/Ky.ts(516,4): error TS2322: Type 'number' is not assignable to type 'LiteralUnion<HttpMethod, string> | undefined'.\nsource/utils/normalize.ts(7,70): error TS2322: Type 'string' is not assignable to type 'number'.\nsource/utils/normalize.ts(7,92): error TS2322: Type 'string' is not assignable to type 'number'.\n",
+          "fast": "source/core/Ky.ts(516,4): error TS2322: Type 'number' is not assignable to type 'LiteralUnion<HttpMethod, string> | undefined'.\nsource/utils/normalize.ts(7,70): error TS2322: Type 'string' is not assignable to type 'number'.\nsource/utils/normalize.ts(7,92): error TS2322: Type 'string' is not assignable to type 'number'.\n"
+        },
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-delay-signature-break",
+        "ts7": {
+          "count": 2,
+          "sha256": "d3a279b6279ed74ad646f74c687a58b13c4716308bb672347f3879aecbad822a"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "d3a279b6279ed74ad646f74c687a58b13c4716308bb672347f3879aecbad822a"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "d3a279b6279ed74ad646f74c687a58b13c4716308bb672347f3879aecbad822a"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "index-signature-incompat",
+        "ts7": {
+          "count": 1,
+          "sha256": "21b5e0c6ad22b851ba86a5836724d18b0c7f3fb19be5fb427d49d39a442c2abf"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "21b5e0c6ad22b851ba86a5836724d18b0c7f3fb19be5fb427d49d39a442c2abf"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "21b5e0c6ad22b851ba86a5836724d18b0c7f3fb19be5fb427d49d39a442c2abf"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "mapped-record-missing-key",
+        "ts7": {
+          "count": 1,
+          "sha256": "0c44f8af3388f040d4520ae3588d1568d60c201841b53245a44831cb7e462686"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "0c44f8af3388f040d4520ae3588d1568d60c201841b53245a44831cb7e462686"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "0c44f8af3388f040d4520ae3588d1568d60c201841b53245a44831cb7e462686"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "protected-member-external-access",
+        "ts7": {
+          "count": 1,
+          "sha256": "a902c996373057c13944b2142295a55ec50230b34ce4e73501e4d336b3c2805e"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "a902c996373057c13944b2142295a55ec50230b34ce4e73501e4d336b3c2805e"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "a902c996373057c13944b2142295a55ec50230b34ce4e73501e4d336b3c2805e"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "optional-chain-lhs-assign",
+        "ts7": {
+          "count": 1,
+          "sha256": "3abd6b696ef6706c2d92eafafb57dad16078cc2c53283f852b70de849f160cd3"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "3abd6b696ef6706c2d92eafafb57dad16078cc2c53283f852b70de849f160cd3"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "3abd6b696ef6706c2d92eafafb57dad16078cc2c53283f852b70de849f160cd3"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "relational-operator-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "7dabec318a872653fa0c0095412d4d436e0f5a25b8f5d13a34b46a194d7b39d1"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "7dabec318a872653fa0c0095412d4d436e0f5a25b8f5d13a34b46a194d7b39d1"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "7dabec318a872653fa0c0095412d4d436e0f5a25b8f5d13a34b46a194d7b39d1"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "destructuring-default-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "4739b0375da78825823c193be77d2ee92d7ed9436f75ec8955f9ff58a9d48e8f"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "4739b0375da78825823c193be77d2ee92d7ed9436f75ec8955f9ff58a9d48e8f"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "4739b0375da78825823c193be77d2ee92d7ed9436f75ec8955f9ff58a9d48e8f"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s1-atomic-nullish",
+        "ts7": {
+          "count": 1,
+          "sha256": "5f41b91049b2da7ed2e8c4370ceb93bfc3e8fd38eba54b0680d4664d60e0cc65"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "5f41b91049b2da7ed2e8c4370ceb93bfc3e8fd38eba54b0680d4664d60e0cc65"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "5f41b91049b2da7ed2e8c4370ceb93bfc3e8fd38eba54b0680d4664d60e0cc65"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s2-second-file",
+        "ts7": {
+          "count": 2,
+          "sha256": "2c169cac002df80f76473bdb33d547665e24971e6a0565f444c05882726575b1"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "2c169cac002df80f76473bdb33d547665e24971e6a0565f444c05882726575b1"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "2c169cac002df80f76473bdb33d547665e24971e6a0565f444c05882726575b1"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s3-cross-file-break",
+        "ts7": {
+          "count": 4,
+          "sha256": "994a5dcd168f94faa75ed47bd63217e143a4322f86e64088be06ed207394e2fe"
+        },
+        "hc5": {
+          "count": 4,
+          "sha256": "994a5dcd168f94faa75ed47bd63217e143a4322f86e64088be06ed207394e2fe"
+        },
+        "fast": {
+          "count": 4,
+          "sha256": "994a5dcd168f94faa75ed47bd63217e143a4322f86e64088be06ed207394e2fe"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s4-revert-export",
+        "ts7": {
+          "count": 2,
+          "sha256": "2c169cac002df80f76473bdb33d547665e24971e6a0565f444c05882726575b1"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "2c169cac002df80f76473bdb33d547665e24971e6a0565f444c05882726575b1"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "2c169cac002df80f76473bdb33d547665e24971e6a0565f444c05882726575b1"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s5-restore-all",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      }
+    ],
+    "p-queue": [
+      {
+        "kind": "baseline",
+        "id": "baseline",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "readonly-array-mutation",
+        "ts7": {
+          "count": 1,
+          "sha256": "d5b23acdeb2e38ff26adcc74e7a0de8c5d7fcb5d057ab267dc74836b39b1a3fe"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "d5b23acdeb2e38ff26adcc74e7a0de8c5d7fcb5d057ab267dc74836b39b1a3fe"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "d5b23acdeb2e38ff26adcc74e7a0de8c5d7fcb5d057ab267dc74836b39b1a3fe"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "return-type-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "bd9488b5b5d8e94072a5773d8cef61f892cbfc2baae5d45433a33c1466354d87"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "bd9488b5b5d8e94072a5773d8cef61f892cbfc2baae5d45433a33c1466354d87"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "bd9488b5b5d8e94072a5773d8cef61f892cbfc2baae5d45433a33c1466354d87"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "class-implements-missing-method",
+        "ts7": {
+          "count": 4,
+          "sha256": "d08e4463def1f96e810d845efcda1c4a150c661d3a2a50d7cf801612200bd3df"
+        },
+        "hc5": {
+          "count": 4,
+          "sha256": "d08e4463def1f96e810d845efcda1c4a150c661d3a2a50d7cf801612200bd3df"
+        },
+        "fast": {
+          "count": 4,
+          "sha256": "d08e4463def1f96e810d845efcda1c4a150c661d3a2a50d7cf801612200bd3df"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "private-field-readonly-assign",
+        "ts7": {
+          "count": 1,
+          "sha256": "87556647e81b6d662f80c40b1bb4627e427d55d6a219824f5b30e7bc81142981"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "87556647e81b6d662f80c40b1bb4627e427d55d6a219824f5b30e7bc81142981"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "87556647e81b6d662f80c40b1bb4627e427d55d6a219824f5b30e7bc81142981"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "private-field-nonexistent",
+        "ts7": {
+          "count": 1,
+          "sha256": "8900963c1acbb818d87123aba6b5ec958a265841db4e00d80745dec1ca9c23f4"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "8900963c1acbb818d87123aba6b5ec958a265841db4e00d80745dec1ca9c23f4"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "8900963c1acbb818d87123aba6b5ec958a265841db4e00d80745dec1ca9c23f4"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "getter-wrong-return",
+        "ts7": {
+          "count": 1,
+          "sha256": "e637f02a9dc5f18e3796cd3d13b778c130838fbd8be05f80da1d7310f507687d"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e637f02a9dc5f18e3796cd3d13b778c130838fbd8be05f80da1d7310f507687d"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e637f02a9dc5f18e3796cd3d13b778c130838fbd8be05f80da1d7310f507687d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "overload-implementation-incompatible",
+        "ts7": {
+          "count": 1,
+          "sha256": "41a5f4d277f815b98a941f147f78191bf7aa7c7e4f5f292971ef4e16baabdce7"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "41a5f4d277f815b98a941f147f78191bf7aa7c7e4f5f292971ef4e16baabdce7"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "41a5f4d277f815b98a941f147f78191bf7aa7c7e4f5f292971ef4e16baabdce7"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "unchecked-indexed-access-null",
+        "ts7": {
+          "count": 1,
+          "sha256": "3013bcc802a7f7625c5a3f317a283f71d01298cffb2e7c18302fedcb9e247615"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "3013bcc802a7f7625c5a3f317a283f71d01298cffb2e7c18302fedcb9e247615"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "3013bcc802a7f7625c5a3f317a283f71d01298cffb2e7c18302fedcb9e247615"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "unused-local-variable",
+        "ts7": {
+          "count": 1,
+          "sha256": "1228b48261f915497b76dd5b9956ad07476b6bb5d9607539bba543e2619b7bca"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "1228b48261f915497b76dd5b9956ad07476b6bb5d9607539bba543e2619b7bca"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "1228b48261f915497b76dd5b9956ad07476b6bb5d9607539bba543e2619b7bca"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "type-only-import-as-value",
+        "ts7": {
+          "count": 1,
+          "sha256": "0b2602b98693f9765510a861586ee4a8aa1be44e40947fdf55f9741682f8c82f"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "0b2602b98693f9765510a861586ee4a8aa1be44e40947fdf55f9741682f8c82f"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "0b2602b98693f9765510a861586ee4a8aa1be44e40947fdf55f9741682f8c82f"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-queue-method-added",
+        "ts7": {
+          "count": 4,
+          "sha256": "ebb59b8b4e1c75d678ec72ec57fa2db2a9811416df94833275e80b1ac9677b26"
+        },
+        "hc5": {
+          "count": 4,
+          "sha256": "ebb59b8b4e1c75d678ec72ec57fa2db2a9811416df94833275e80b1ac9677b26"
+        },
+        "fast": {
+          "count": 4,
+          "sha256": "ebb59b8b4e1c75d678ec72ec57fa2db2a9811416df94833275e80b1ac9677b26"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-runfunction-return",
+        "ts7": {
+          "count": 2,
+          "sha256": "b301660927ce1bc7ca4c4973b275569d082c78c846d1bc376d3ae34c3b3262c3"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "b301660927ce1bc7ca4c4973b275569d082c78c846d1bc376d3ae34c3b3262c3"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "b301660927ce1bc7ca4c4973b275569d082c78c846d1bc376d3ae34c3b3262c3"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "generic-comparator-wrong-return",
+        "ts7": {
+          "count": 1,
+          "sha256": "e4f692002605f195f3938d4d927650e2d004585fd98d32e84f8ebe8fe5db2a83"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e4f692002605f195f3938d4d927650e2d004585fd98d32e84f8ebe8fe5db2a83"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e4f692002605f195f3938d4d927650e2d004585fd98d32e84f8ebe8fe5db2a83"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "missing-return-path",
+        "ts7": {
+          "count": 1,
+          "sha256": "a902a31dcf71e6cea5a70670d9c68618eb7687e8d360524e319a11ebd457182f"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "a902a31dcf71e6cea5a70670d9c68618eb7687e8d360524e319a11ebd457182f"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "a902a31dcf71e6cea5a70670d9c68618eb7687e8d360524e319a11ebd457182f"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "excess-property-object-literal",
+        "ts7": {
+          "count": 1,
+          "sha256": "e10877d4efa1e7c7595983898abc6b0e6c4ec08a036561e8c00c39c84070e891"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e10877d4efa1e7c7595983898abc6b0e6c4ec08a036561e8c00c39c84070e891"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e10877d4efa1e7c7595983898abc6b0e6c4ec08a036561e8c00c39c84070e891"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "strict-function-contravariance",
+        "ts7": {
+          "count": 1,
+          "sha256": "48b6075db0727c5a88af41477a2bdd752fc384434375245ec2db9a775ca0a71c"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "48b6075db0727c5a88af41477a2bdd752fc384434375245ec2db9a775ca0a71c"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "48b6075db0727c5a88af41477a2bdd752fc384434375245ec2db9a775ca0a71c"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "generic-constraint-violation",
+        "ts7": {
+          "count": 1,
+          "sha256": "786731b953b98d62f2b9fdff1dae0619e6978db8f40937d55c2d69890cf202c1"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "786731b953b98d62f2b9fdff1dae0619e6978db8f40937d55c2d69890cf202c1"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "786731b953b98d62f2b9fdff1dae0619e6978db8f40937d55c2d69890cf202c1"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "wrong-type-arg-count",
+        "ts7": {
+          "count": 1,
+          "sha256": "3adecdd99b1d1dbe0fe021cb518cbc42b6597ccfb2d55f55812a4aacbe16a932"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "3adecdd99b1d1dbe0fe021cb518cbc42b6597ccfb2d55f55812a4aacbe16a932"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "3adecdd99b1d1dbe0fe021cb518cbc42b6597ccfb2d55f55812a4aacbe16a932"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "tuple-length-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "e3efb19f6992e17ffbf085b8dcfc1501dfcc5ba2ec3c6babda21a21cc90a5906"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e3efb19f6992e17ffbf085b8dcfc1501dfcc5ba2ec3c6babda21a21cc90a5906"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e3efb19f6992e17ffbf085b8dcfc1501dfcc5ba2ec3c6babda21a21cc90a5906"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "readonly-tuple-element-assign",
+        "ts7": {
+          "count": 1,
+          "sha256": "cbe039fd05977c1af685bee75fa6185d7da06eeb95b4c51bf147ade3c77bfd7c"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "cbe039fd05977c1af685bee75fa6185d7da06eeb95b4c51bf147ade3c77bfd7c"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "cbe039fd05977c1af685bee75fa6185d7da06eeb95b4c51bf147ade3c77bfd7c"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "new-on-arrow-function",
+        "ts7": {
+          "count": 1,
+          "sha256": "61f217858952154a424e5c174d816093e342072b7cdd43823c11121f9de5a42b"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "61f217858952154a424e5c174d816093e342072b7cdd43823c11121f9de5a42b"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "61f217858952154a424e5c174d816093e342072b7cdd43823c11121f9de5a42b"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "mapped-key-remapping-missing-prop",
+        "ts7": {
+          "count": 1,
+          "sha256": "3c2f5c6a629a88beeff97063588424c10e6486e60406ad46bc8165cd4492d24d"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "3c2f5c6a629a88beeff97063588424c10e6486e60406ad46bc8165cd4492d24d"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "3c2f5c6a629a88beeff97063588424c10e6486e60406ad46bc8165cd4492d24d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "conditional-infer-unwrap-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "d37c3c41e1e245d03e899eb376f479f15765d857f6e4a6ed9506b52da83968e1"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "d37c3c41e1e245d03e899eb376f479f15765d857f6e4a6ed9506b52da83968e1"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "d37c3c41e1e245d03e899eb376f479f15765d857f6e4a6ed9506b52da83968e1"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "indexed-access-contravariant-write",
+        "ts7": {
+          "count": 1,
+          "sha256": "9da71be6b199c54cc9a9e8ad9983b9fad53b55cce62cd764f06dee18f45d1d29"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "9da71be6b199c54cc9a9e8ad9983b9fad53b55cce62cd764f06dee18f45d1d29"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "9da71be6b199c54cc9a9e8ad9983b9fad53b55cce62cd764f06dee18f45d1d29"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "unchecked-indexed-compound-assign",
+        "ts7": {
+          "count": 1,
+          "sha256": "79faf6f2e6a7ff220efa9cfcf30c4ddd2097679e161d0afa2f11112e5a75217c"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "79faf6f2e6a7ff220efa9cfcf30c4ddd2097679e161d0afa2f11112e5a75217c"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "79faf6f2e6a7ff220efa9cfcf30c4ddd2097679e161d0afa2f11112e5a75217c"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "ctor-return-type-annotation",
+        "ts7": {
+          "count": 1,
+          "sha256": "a8414e241820ee684b237c6e83ed13ce9d3488a8229869f9e55a682fec65c8f4"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "a8414e241820ee684b237c6e83ed13ce9d3488a8229869f9e55a682fec65c8f4"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "a8414e241820ee684b237c6e83ed13ce9d3488a8229869f9e55a682fec65c8f4"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "bitwise-operator-on-string",
+        "ts7": {
+          "count": 1,
+          "sha256": "760cd83633499819a8be6f990297cc6ca6004f16f6dd02764ef56c07cb74dc33"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "760cd83633499819a8be6f990297cc6ca6004f16f6dd02764ef56c07cb74dc33"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "760cd83633499819a8be6f990297cc6ca6004f16f6dd02764ef56c07cb74dc33"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s1-atomic-getter",
+        "ts7": {
+          "count": 1,
+          "sha256": "e637f02a9dc5f18e3796cd3d13b778c130838fbd8be05f80da1d7310f507687d"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e637f02a9dc5f18e3796cd3d13b778c130838fbd8be05f80da1d7310f507687d"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e637f02a9dc5f18e3796cd3d13b778c130838fbd8be05f80da1d7310f507687d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s2-second-file",
+        "ts7": {
+          "count": 2,
+          "sha256": "6f065bb92f73f36413f3da781e1a64b1526d84e4263fcaff1f85d3bb7b336694"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "6f065bb92f73f36413f3da781e1a64b1526d84e4263fcaff1f85d3bb7b336694"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "6f065bb92f73f36413f3da781e1a64b1526d84e4263fcaff1f85d3bb7b336694"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s3-export-break",
+        "ts7": {
+          "count": 6,
+          "sha256": "88dbeca4e71c83126b061849fb444fa9bf08ebd34073dcee5bb8574069394a68"
+        },
+        "hc5": {
+          "count": 6,
+          "sha256": "88dbeca4e71c83126b061849fb444fa9bf08ebd34073dcee5bb8574069394a68"
+        },
+        "fast": {
+          "count": 6,
+          "sha256": "88dbeca4e71c83126b061849fb444fa9bf08ebd34073dcee5bb8574069394a68"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s4-revert-queue",
+        "ts7": {
+          "count": 2,
+          "sha256": "6f065bb92f73f36413f3da781e1a64b1526d84e4263fcaff1f85d3bb7b336694"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "6f065bb92f73f36413f3da781e1a64b1526d84e4263fcaff1f85d3bb7b336694"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "6f065bb92f73f36413f3da781e1a64b1526d84e4263fcaff1f85d3bb7b336694"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s5-restore-all",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      }
+    ],
+    "pathe": [
+      {
+        "kind": "baseline",
+        "id": "baseline",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "unchecked-indexed-access-alias-slice",
+        "ts7": {
+          "count": 3,
+          "sha256": "04eb682f5f3bef2b34a7f2cc3f88e71bf5a8f11b6b89d864f1d37e6ff979c114"
+        },
+        "hc5": {
+          "count": 3,
+          "sha256": "04eb682f5f3bef2b34a7f2cc3f88e71bf5a8f11b6b89d864f1d37e6ff979c114"
+        },
+        "fast": {
+          "count": 3,
+          "sha256": "04eb682f5f3bef2b34a7f2cc3f88e71bf5a8f11b6b89d864f1d37e6ff979c114"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "wrong-delimiter-union-literal",
+        "ts7": {
+          "count": 1,
+          "sha256": "12ff48af63586b207d572066f01bac5d641144b2cc074888cacb4464f6adb110"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "12ff48af63586b207d572066f01bac5d641144b2cc074888cacb4464f6adb110"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "12ff48af63586b207d572066f01bac5d641144b2cc074888cacb4464f6adb110"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "mix-invalid-arg-literal",
+        "ts7": {
+          "count": 1,
+          "sha256": "965b43aeab8b28741254d69fb4ef4b0075a96b50e964fd82fbab3bdf579ceb36"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "965b43aeab8b28741254d69fb4ef4b0075a96b50e964fd82fbab3bdf579ceb36"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "965b43aeab8b28741254d69fb4ef4b0075a96b50e964fd82fbab3bdf579ceb36"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "normalize-return-number",
+        "ts7": {
+          "count": 1,
+          "sha256": "2b0cb965cde578ed6df6db3a5a35610ff6022e804fd55a615d27dfe8bbc8e99d"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "2b0cb965cde578ed6df6db3a5a35610ff6022e804fd55a615d27dfe8bbc8e99d"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "2b0cb965cde578ed6df6db3a5a35610ff6022e804fd55a615d27dfe8bbc8e99d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "cross-file-export-normalize-windows-param",
+        "ts7": {
+          "count": 42,
+          "sha256": "134ab43f47185f8e7190e8adfb7bd5daf1f6b6c0d78ce259e98521ca2a0a28f7"
+        },
+        "hc5": {
+          "count": 42,
+          "sha256": "134ab43f47185f8e7190e8adfb7bd5daf1f6b6c0d78ce259e98521ca2a0a28f7"
+        },
+        "fast": {
+          "count": 42,
+          "sha256": "134ab43f47185f8e7190e8adfb7bd5daf1f6b6c0d78ce259e98521ca2a0a28f7"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "reverse-resolve-return-type-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "a3e4619852e62a90c02804ea92f88a23edd32fdbb610b9200ee7888ba1ab711d"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "a3e4619852e62a90c02804ea92f88a23edd32fdbb610b9200ee7888ba1ab711d"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "a3e4619852e62a90c02804ea92f88a23edd32fdbb610b9200ee7888ba1ab711d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "filename-null-guard-removed",
+        "ts7": {
+          "count": 2,
+          "sha256": "ca94ed2ba0493d02d3346b34fe78f16a9180c11b9a445d040a21d60dc7960c2d"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "ca94ed2ba0493d02d3346b34fe78f16a9180c11b9a445d040a21d60dc7960c2d"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "ca94ed2ba0493d02d3346b34fe78f16a9180c11b9a445d040a21d60dc7960c2d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "join-wrong-segment-method",
+        "ts7": {
+          "count": 1,
+          "sha256": "d9d1e8ca5c335b3cb954957fa6dd731f66f8db661c329b27117ba735c33b51c9"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "d9d1e8ca5c335b3cb954957fa6dd731f66f8db661c329b27117ba735c33b51c9"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "d9d1e8ca5c335b3cb954957fa6dd731f66f8db661c329b27117ba735c33b51c9"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "proxy-invalid-as-cast-without-unknown",
+        "ts7": {
+          "count": 1,
+          "sha256": "e73b34b86fe71f312330a14002434ec1cefa10d4e299fdc6d38cab757b130577"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "e73b34b86fe71f312330a14002434ec1cefa10d4e299fdc6d38cab757b130577"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "e73b34b86fe71f312330a14002434ec1cefa10d4e299fdc6d38cab757b130577"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "sort-callback-wrong-return",
+        "ts7": {
+          "count": 1,
+          "sha256": "3ebb92baa69c7d99f5780a2e49e44c397f57dc861ff0f2f7f3754f9e1afd8b9a"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "3ebb92baa69c7d99f5780a2e49e44c397f57dc861ff0f2f7f3754f9e1afd8b9a"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "3ebb92baa69c7d99f5780a2e49e44c397f57dc861ff0f2f7f3754f9e1afd8b9a"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "const-sep-reassignment",
+        "ts7": {
+          "count": 1,
+          "sha256": "fff35d46ec3ee7ff8f6486c66bc96c3fbaf8da4768aab8e7a0f305faeb01ff4a"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "fff35d46ec3ee7ff8f6486c66bc96c3fbaf8da4768aab8e7a0f305faeb01ff4a"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "fff35d46ec3ee7ff8f6486c66bc96c3fbaf8da4768aab8e7a0f305faeb01ff4a"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "non-iterable-for-of-number",
+        "ts7": {
+          "count": 1,
+          "sha256": "8ca3ffe4faf749d5f0aecdfaaca6db23f5176637355daf7ee655feee5771a6b2"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "8ca3ffe4faf749d5f0aecdfaaca6db23f5176637355daf7ee655feee5771a6b2"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "8ca3ffe4faf749d5f0aecdfaaca6db23f5176637355daf7ee655feee5771a6b2"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "import-type-path-used-as-value",
+        "ts7": {
+          "count": 1,
+          "sha256": "7cd5ca4e16715dab69cd5bb35ead99d2ff3504939dab96f072fbf7bcb9bb1ffc"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "7cd5ca4e16715dab69cd5bb35ead99d2ff3504939dab96f072fbf7bcb9bb1ffc"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "7cd5ca4e16715dab69cd5bb35ead99d2ff3504939dab96f072fbf7bcb9bb1ffc"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "tsconfig-disable-strict-null-checks",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s1-atomic-utils-edit",
+        "ts7": {
+          "count": 1,
+          "sha256": "3ebb92baa69c7d99f5780a2e49e44c397f57dc861ff0f2f7f3754f9e1afd8b9a"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "3ebb92baa69c7d99f5780a2e49e44c397f57dc861ff0f2f7f3754f9e1afd8b9a"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "3ebb92baa69c7d99f5780a2e49e44c397f57dc861ff0f2f7f3754f9e1afd8b9a"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s2-second-file-edit",
+        "ts7": {
+          "count": 2,
+          "sha256": "03f5f2a8170ff1854ff7ed3574874140631bdbc1d18d084b46f69a2d050c1b29"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "03f5f2a8170ff1854ff7ed3574874140631bdbc1d18d084b46f69a2d050c1b29"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "03f5f2a8170ff1854ff7ed3574874140631bdbc1d18d084b46f69a2d050c1b29"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s3-cross-file-export-break",
+        "ts7": {
+          "count": 44,
+          "sha256": "b957ce20e5bd076935552bca05610a161325d0db567d6c30f2880005fff66c7b"
+        },
+        "hc5": {
+          "count": 44,
+          "sha256": "b957ce20e5bd076935552bca05610a161325d0db567d6c30f2880005fff66c7b"
+        },
+        "fast": {
+          "count": 44,
+          "sha256": "b957ce20e5bd076935552bca05610a161325d0db567d6c30f2880005fff66c7b"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s4-fix-internal-leave-others",
+        "ts7": {
+          "count": 2,
+          "sha256": "03f5f2a8170ff1854ff7ed3574874140631bdbc1d18d084b46f69a2d050c1b29"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "03f5f2a8170ff1854ff7ed3574874140631bdbc1d18d084b46f69a2d050c1b29"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "03f5f2a8170ff1854ff7ed3574874140631bdbc1d18d084b46f69a2d050c1b29"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s5-add-broken-file",
+        "ts7": {
+          "count": 3,
+          "sha256": "97abb16562c39a02b5daf477c30c27398dd4cce81ecba2c388f0e3c7e408fa99"
+        },
+        "hc5": {
+          "count": 3,
+          "sha256": "97abb16562c39a02b5daf477c30c27398dd4cce81ecba2c388f0e3c7e408fa99"
+        },
+        "fast": {
+          "count": 3,
+          "sha256": "97abb16562c39a02b5daf477c30c27398dd4cce81ecba2c388f0e3c7e408fa99"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s6-delete-tmp-and-restore-all",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      }
+    ],
+    "react-vite": [
+      {
+        "kind": "baseline",
+        "id": "baseline",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "assignability-wrong-arg",
+        "ts7": {
+          "count": 1,
+          "sha256": "d3d1310d27ea4fe55296cbdff28029229e8cf4824bfccc3c072626dd1861c9a3"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "d3d1310d27ea4fe55296cbdff28029229e8cf4824bfccc3c072626dd1861c9a3"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "d3d1310d27ea4fe55296cbdff28029229e8cf4824bfccc3c072626dd1861c9a3"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "export-param-type-break",
+        "ts7": {
+          "count": 5,
+          "sha256": "2237f5b62a437087edc64673b8d0893e3772abb31f35f6cbeefbc6d36417c5ff"
+        },
+        "hc5": {
+          "count": 5,
+          "sha256": "2237f5b62a437087edc64673b8d0893e3772abb31f35f6cbeefbc6d36417c5ff"
+        },
+        "fast": {
+          "count": 5,
+          "sha256": "2237f5b62a437087edc64673b8d0893e3772abb31f35f6cbeefbc6d36417c5ff"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "strict-null-removed-guard",
+        "ts7": {
+          "count": 1,
+          "sha256": "76a260f405cd153032010ea79ec479199fcaf08001a58cfeb328024d088fe960"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "76a260f405cd153032010ea79ec479199fcaf08001a58cfeb328024d088fe960"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "76a260f405cd153032010ea79ec479199fcaf08001a58cfeb328024d088fe960"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "jsx-missing-required-prop",
+        "ts7": {
+          "count": 1,
+          "sha256": "7e2d91f4b25b10a40bcd2f5cd309522a353093a460f6a97b7ba281bb7c1aeab5"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "7e2d91f4b25b10a40bcd2f5cd309522a353093a460f6a97b7ba281bb7c1aeab5"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "7e2d91f4b25b10a40bcd2f5cd309522a353093a460f6a97b7ba281bb7c1aeab5"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "jsx-wrong-prop-literal",
+        "ts7": {
+          "count": 1,
+          "sha256": "bfea6f0af5391422db340e83e17c0597a567be9afd997e012321fcf5b10bbb1d"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "bfea6f0af5391422db340e83e17c0597a567be9afd997e012321fcf5b10bbb1d"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "bfea6f0af5391422db340e83e17c0597a567be9afd997e012321fcf5b10bbb1d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "jsx-excess-unknown-prop",
+        "ts7": {
+          "count": 1,
+          "sha256": "25ea5fe36bba53f5d947e8185bd440c9f34214770a34fc572eabd976a2164545"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "25ea5fe36bba53f5d947e8185bd440c9f34214770a34fc572eabd976a2164545"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "25ea5fe36bba53f5d947e8185bd440c9f34214770a34fc572eabd976a2164545"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "interface-export-prop-removed",
+        "ts7": {
+          "count": 3,
+          "sha256": "8e6377d7092f5d0221b047537f6a274ca724b455ef77d2b30d1232ed0ea529b0"
+        },
+        "hc5": {
+          "count": 3,
+          "sha256": "86206a77c029ce0c8740d1cbeb06a649727381c699c5b3cc42a7ea1b1fd312e6"
+        },
+        "fast": {
+          "count": 3,
+          "sha256": "86206a77c029ce0c8740d1cbeb06a649727381c699c5b3cc42a7ea1b1fd312e6"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/app/routes/app/discussions/discussion.tsx(59,40): error TS2339: Property 'title' does not exist on type 'Discussion'.\nsrc/features/discussions/components/discussions-list.tsx(48,11): error TS2322: Type '\"title\"' is not assignable to type '\"author\" | \"body\" | \"teamId\" | keyof BaseEntity'.\nsrc/features/discussions/components/update-discussion.tsx(65,34): error TS2339: Property 'title' does not exist on type 'Discussion'.\n",
+          "hc5": "src/app/routes/app/discussions/discussion.tsx(59,40): error TS2339: Property 'title' does not exist on type 'Discussion'.\nsrc/features/discussions/components/discussions-list.tsx(48,11): error TS2322: Type '\"title\"' is not assignable to type '\"author\" | \"body\" | \"createdAt\" | \"id\" | \"teamId\"'.\nsrc/features/discussions/components/update-discussion.tsx(65,34): error TS2339: Property 'title' does not exist on type 'Discussion'.\n",
+          "fast": "src/app/routes/app/discussions/discussion.tsx(59,40): error TS2339: Property 'title' does not exist on type 'Discussion'.\nsrc/features/discussions/components/discussions-list.tsx(48,11): error TS2322: Type '\"title\"' is not assignable to type '\"author\" | \"body\" | \"createdAt\" | \"id\" | \"teamId\"'.\nsrc/features/discussions/components/update-discussion.tsx(65,34): error TS2339: Property 'title' does not exist on type 'Discussion'.\n"
+        },
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "union-widening-export",
+        "ts7": {
+          "count": 1,
+          "sha256": "1c73084cdcd637a371a709205fdd6e4a82a1ff74ffcc73940b77e55878f1b883"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "1c73084cdcd637a371a709205fdd6e4a82a1ff74ffcc73940b77e55878f1b883"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "1c73084cdcd637a371a709205fdd6e4a82a1ff74ffcc73940b77e55878f1b883"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "non-overlapping-comparison",
+        "ts7": {
+          "count": 1,
+          "sha256": "fa25d3a99b580dd425cb1d2fc30a87aa987b5c4e4ea6fd675fcff97cb8569fa9"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "fa25d3a99b580dd425cb1d2fc30a87aa987b5c4e4ea6fd675fcff97cb8569fa9"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "fa25d3a99b580dd425cb1d2fc30a87aa987b5c4e4ea6fd675fcff97cb8569fa9"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "object-prop-union-mismatch",
+        "ts7": {
+          "count": 1,
+          "sha256": "ac9a6a56348c56ddc98b8a9eb66738cc370f65ef5a064c5a27c1fa6cb6088657"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "ac9a6a56348c56ddc98b8a9eb66738cc370f65ef5a064c5a27c1fa6cb6088657"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "ac9a6a56348c56ddc98b8a9eb66738cc370f65ef5a064c5a27c1fa6cb6088657"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "zod-generic-schema-break",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "async-missing-await",
+        "ts7": {
+          "count": 1,
+          "sha256": "787fa584fe5930bbc5b51f551dcb8565f79069c1c9235c11826a80d388fdd777"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "787fa584fe5930bbc5b51f551dcb8565f79069c1c9235c11826a80d388fdd777"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "787fa584fe5930bbc5b51f551dcb8565f79069c1c9235c11826a80d388fdd777"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "missing-named-export",
+        "ts7": {
+          "count": 25,
+          "sha256": "94beadc4c3ef17891c4fb18d18edcd104ac24515e5771a94d2c1c504c25f667d"
+        },
+        "hc5": {
+          "count": 25,
+          "sha256": "94beadc4c3ef17891c4fb18d18edcd104ac24515e5771a94d2c1c504c25f667d"
+        },
+        "fast": {
+          "count": 25,
+          "sha256": "94beadc4c3ef17891c4fb18d18edcd104ac24515e5771a94d2c1c504c25f667d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "const-reassignment",
+        "ts7": {
+          "count": 1,
+          "sha256": "6670a4e6cbbcc41fb258805792fb0ecdedd22212b19b77d367cba40a56265c81"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "6670a4e6cbbcc41fb258805792fb0ecdedd22212b19b77d367cba40a56265c81"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "6670a4e6cbbcc41fb258805792fb0ecdedd22212b19b77d367cba40a56265c81"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "function-arity-extra-args",
+        "ts7": {
+          "count": 1,
+          "sha256": "b451d296bb2020e15dcfc565beab01b7e32ee5ec0e0f96af039fff356677cecf"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "b451d296bb2020e15dcfc565beab01b7e32ee5ec0e0f96af039fff356677cecf"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "b451d296bb2020e15dcfc565beab01b7e32ee5ec0e0f96af039fff356677cecf"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "syntax-missing-paren",
+        "ts7": {
+          "count": 1,
+          "sha256": "a33e62cc7bbc95478b8f9908a43f934a6a3f7d12a0039f31864ba08e283dbd16"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "a33e62cc7bbc95478b8f9908a43f934a6a3f7d12a0039f31864ba08e283dbd16"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "a33e62cc7bbc95478b8f9908a43f934a6a3f7d12a0039f31864ba08e283dbd16"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "zod-schema-field-renamed",
+        "ts7": {
+          "count": 2,
+          "sha256": "fd25c6b8cb51beab7b9c7568db21bcb2bd872c8dad1f122188d69be42e400b80"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "f6caf9c788e49fb60a70a80f3f6ea134b9327bd1ddefd19821af5336ff20a733"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "f6caf9c788e49fb60a70a80f3f6ea134b9327bd1ddefd19821af5336ff20a733"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/features/discussions/components/create-discussion.tsx(58,24): error TS7053: Element implicitly has an 'any' type because expression of type '\"title\"' can't be used to index type 'FieldErrors<{ headline: string; body: string; }>'.\n  Property 'title' does not exist on type 'FieldErrors<{ headline: string; body: string; }>'.\nsrc/features/discussions/components/create-discussion.tsx(59,40): error TS2345: Argument of type '\"title\"' is not assignable to parameter of type '\"body\" | \"headline\"'.\n",
+          "hc5": "src/features/discussions/components/create-discussion.tsx(58,24): error TS7053: Element implicitly has an 'any' type because expression of type '\"title\"' can't be used to index type 'Partial<FieldErrorsImpl<{ headline: string; body: string; }>> & { root?: (Record<string, Partial<{ type: string | number; message: string; }>> & Partial<...>) | undefined; form?: Partial<...> | undefined; }'.\n  Property 'title' does not exist on type 'Partial<FieldErrorsImpl<{ headline: string; body: string; }>> & { root?: (Record<string, Partial<{ type: string | number; message: string; }>> & Partial<...>) | undefined; form?: Partial<...> | undefined; }'.\nsrc/features/discussions/components/create-discussion.tsx(59,40): error TS2345: Argument of type '\"title\"' is not assignable to parameter of type '\"body\" | \"headline\"'.\n",
+          "fast": "src/features/discussions/components/create-discussion.tsx(58,24): error TS7053: Element implicitly has an 'any' type because expression of type '\"title\"' can't be used to index type 'Partial<FieldErrorsImpl<{ headline: string; body: string; }>> & { root?: (Record<string, Partial<{ type: string | number; message: string; }>> & Partial<...>) | undefined; form?: Partial<...> | undefined; }'.\n  Property 'title' does not exist on type 'Partial<FieldErrorsImpl<{ headline: string; body: string; }>> & { root?: (Record<string, Partial<{ type: string | number; message: string; }>> & Partial<...>) | undefined; form?: Partial<...> | undefined; }'.\nsrc/features/discussions/components/create-discussion.tsx(59,40): error TS2345: Argument of type '\"title\"' is not assignable to parameter of type '\"body\" | \"headline\"'.\n"
+        },
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "jsx-mutually-exclusive-props",
+        "ts7": {
+          "count": 1,
+          "sha256": "c542013bf88ea8df5b57c8691b3bf38b240cac9843e95528caff58d31187e141"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "6baa9e4727fbe4a23caf1b6c9f885465e5d619235b673bee6638a86128546be3"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "6baa9e4727fbe4a23caf1b6c9f885465e5d619235b673bee6638a86128546be3"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/features/discussions/components/create-discussion.tsx(27,6): error TS2322: Type '{ allowedRoles: ROLES[]; policyCheck: true; children: Element; }' is not assignable to type 'IntrinsicAttributes & AuthorizationProps'.\n  Types of property 'policyCheck' are incompatible.\n    Type 'true' is not assignable to type 'undefined'.\n",
+          "hc5": "src/features/discussions/components/create-discussion.tsx(27,6): error TS2322: Type '{ allowedRoles: ROLES[]; policyCheck: true; children: Element; }' is not assignable to type 'AuthorizationProps'.\n  Type '{ allowedRoles: ROLES[]; policyCheck: true; children: Element; }' is not assignable to type '{ forbiddenFallback?: ReactNode; children: ReactNode; } & { allowedRoles: (\"ADMIN\" | \"USER\")[]; policyCheck?: undefined; }'.\n    Type '{ allowedRoles: ROLES[]; policyCheck: true; children: Element; }' is not assignable to type '{ allowedRoles: (\"ADMIN\" | \"USER\")[]; policyCheck?: undefined; }'.\n      Types of property 'policyCheck' are incompatible.\n        Type 'true' is not assignable to type 'undefined'.\n",
+          "fast": "src/features/discussions/components/create-discussion.tsx(27,6): error TS2322: Type '{ allowedRoles: ROLES[]; policyCheck: true; children: Element; }' is not assignable to type 'AuthorizationProps'.\n  Type '{ allowedRoles: ROLES[]; policyCheck: true; children: Element; }' is not assignable to type '{ forbiddenFallback?: ReactNode; children: ReactNode; } & { allowedRoles: (\"ADMIN\" | \"USER\")[]; policyCheck?: undefined; }'.\n    Type '{ allowedRoles: ROLES[]; policyCheck: true; children: Element; }' is not assignable to type '{ allowedRoles: (\"ADMIN\" | \"USER\")[]; policyCheck?: undefined; }'.\n      Types of property 'policyCheck' are incompatible.\n        Type 'true' is not assignable to type 'undefined'.\n"
+        },
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "generic-form-callback-param",
+        "ts7": {
+          "count": 1,
+          "sha256": "da98329d4505f4361a3ad4c1b48c0d0f606676df06120edbde85e1b3079e198c"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "da98329d4505f4361a3ad4c1b48c0d0f606676df06120edbde85e1b3079e198c"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "da98329d4505f4361a3ad4c1b48c0d0f606676df06120edbde85e1b3079e198c"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "duplicate-block-identifier",
+        "ts7": {
+          "count": 2,
+          "sha256": "60a7140f498e4efbf954aa0d40f82e417beb6980df898365f572a4389c50a744"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "60a7140f498e4efbf954aa0d40f82e417beb6980df898365f572a4389c50a744"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "60a7140f498e4efbf954aa0d40f82e417beb6980df898365f572a4389c50a744"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "unresolved-module-path",
+        "ts7": {
+          "count": 1,
+          "sha256": "bdef9f4db8f9d83c5a67c43640b4e1abcc99278c8cafa204dec71c9dc6234e20"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "bdef9f4db8f9d83c5a67c43640b4e1abcc99278c8cafa204dec71c9dc6234e20"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "bdef9f4db8f9d83c5a67c43640b4e1abcc99278c8cafa204dec71c9dc6234e20"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "import-type-as-value-tsx",
+        "ts7": {
+          "count": 1,
+          "sha256": "612b855675142920e4cc3d30874a608a8e81ee38e7ee03e44b8376baf3533f25"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "612b855675142920e4cc3d30874a608a8e81ee38e7ee03e44b8376baf3533f25"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "612b855675142920e4cc3d30874a608a8e81ee38e7ee03e44b8376baf3533f25"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "generic-jsx-table-invalid-keyof-field",
+        "ts7": {
+          "count": 1,
+          "sha256": "7b03e5a35381cb03050bdc76fdb27085cc7c47b3356c6ed862d14cabd4f0347c"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "85da02cf89232f271f67fdf4f395d29b4b8e50a916eba031b896ce1c9f4d0efe"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "85da02cf89232f271f67fdf4f395d29b4b8e50a916eba031b896ce1c9f4d0efe"
+        },
+        "exact": false,
+        "locations": true,
+        "consistent": true,
+        "difference": {
+          "ts7": "src/features/discussions/components/discussions-list.tsx(48,11): error TS2322: Type '\"nonexistentField\"' is not assignable to type '\"author\" | \"body\" | \"teamId\" | \"title\" | keyof BaseEntity'.\n",
+          "hc5": "src/features/discussions/components/discussions-list.tsx(48,11): error TS2322: Type '\"nonexistentField\"' is not assignable to type '\"author\" | \"body\" | \"createdAt\" | \"id\" | \"teamId\" | \"title\"'.\n",
+          "fast": "src/features/discussions/components/discussions-list.tsx(48,11): error TS2322: Type '\"nonexistentField\"' is not assignable to type '\"author\" | \"body\" | \"createdAt\" | \"id\" | \"teamId\" | \"title\"'.\n"
+        },
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "generic-jsx-cell-wrong-return",
+        "ts7": {
+          "count": 1,
+          "sha256": "949137f135721ee19bd8bb84e1733419dba85cff8d45f0efb7e9d106615fa262"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "949137f135721ee19bd8bb84e1733419dba85cff8d45f0efb7e9d106615fa262"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "949137f135721ee19bd8bb84e1733419dba85cff8d45f0efb7e9d106615fa262"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "optional-callback-call-without-chain",
+        "ts7": {
+          "count": 1,
+          "sha256": "7f79edf2e7ecb260081e66c762fd82266716a317b235b2c67b097ce858ef2013"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "7f79edf2e7ecb260081e66c762fd82266716a317b235b2c67b097ce858ef2013"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "7f79edf2e7ecb260081e66c762fd82266716a317b235b2c67b097ce858ef2013"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "table-constraint-missing-base-entity",
+        "ts7": {
+          "count": 2,
+          "sha256": "633273bdc60667264c3dd8ab7aaf4fcba58bd85cd140aa84436986d15b7a332f"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "633273bdc60667264c3dd8ab7aaf4fcba58bd85cd140aa84436986d15b7a332f"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "633273bdc60667264c3dd8ab7aaf4fcba58bd85cd140aa84436986d15b7a332f"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "paths-readonly-as-const-mutation",
+        "ts7": {
+          "count": 1,
+          "sha256": "31ebad71348e854422017ac89cc68f4ced076987e759758692fec2ecb3f6fedd"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "31ebad71348e854422017ac89cc68f4ced076987e759758692fec2ecb3f6fedd"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "31ebad71348e854422017ac89cc68f4ced076987e759758692fec2ecb3f6fedd"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "mutation",
+        "id": "react-vite-tsconfig-no-unused-locals",
+        "ts7": {
+          "count": 2,
+          "sha256": "a00a51bc92addbb74ddc66a581318706df4190cc50a7dd6310174edc7b5eaa9d"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "a00a51bc92addbb74ddc66a581318706df4190cc50a7dd6310174edc7b5eaa9d"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "a00a51bc92addbb74ddc66a581318706df4190cc50a7dd6310174edc7b5eaa9d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s1-body-atomic",
+        "ts7": {
+          "count": 1,
+          "sha256": "bfea6f0af5391422db340e83e17c0597a567be9afd997e012321fcf5b10bbb1d"
+        },
+        "hc5": {
+          "count": 1,
+          "sha256": "bfea6f0af5391422db340e83e17c0597a567be9afd997e012321fcf5b10bbb1d"
+        },
+        "fast": {
+          "count": 1,
+          "sha256": "bfea6f0af5391422db340e83e17c0597a567be9afd997e012321fcf5b10bbb1d"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s2-second-file",
+        "ts7": {
+          "count": 2,
+          "sha256": "7434f7c078dc8f1ced9e153ee2d5e9abcf41348f8974b331ec5c06d912027b7c"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "7434f7c078dc8f1ced9e153ee2d5e9abcf41348f8974b331ec5c06d912027b7c"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "7434f7c078dc8f1ced9e153ee2d5e9abcf41348f8974b331ec5c06d912027b7c"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s3-export-break",
+        "ts7": {
+          "count": 3,
+          "sha256": "8139d5070062431c00474291a31f42fdc0ea6047f2c5b1dad1b98b0d7b3baa21"
+        },
+        "hc5": {
+          "count": 3,
+          "sha256": "8139d5070062431c00474291a31f42fdc0ea6047f2c5b1dad1b98b0d7b3baa21"
+        },
+        "fast": {
+          "count": 3,
+          "sha256": "8139d5070062431c00474291a31f42fdc0ea6047f2c5b1dad1b98b0d7b3baa21"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s4-partial-revert-api",
+        "ts7": {
+          "count": 2,
+          "sha256": "7434f7c078dc8f1ced9e153ee2d5e9abcf41348f8974b331ec5c06d912027b7c"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "7434f7c078dc8f1ced9e153ee2d5e9abcf41348f8974b331ec5c06d912027b7c"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "7434f7c078dc8f1ced9e153ee2d5e9abcf41348f8974b331ec5c06d912027b7c"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s5-add-new-tsx-file",
+        "ts7": {
+          "count": 3,
+          "sha256": "bb2d5f13e268bb94f4f596c851d138541fb22f038953ea29d2b83d2a9b79ef64"
+        },
+        "hc5": {
+          "count": 3,
+          "sha256": "bb2d5f13e268bb94f4f596c851d138541fb22f038953ea29d2b83d2a9b79ef64"
+        },
+        "fast": {
+          "count": 3,
+          "sha256": "bb2d5f13e268bb94f4f596c851d138541fb22f038953ea29d2b83d2a9b79ef64"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s6-fix-new-tsx-file",
+        "ts7": {
+          "count": 2,
+          "sha256": "7434f7c078dc8f1ced9e153ee2d5e9abcf41348f8974b331ec5c06d912027b7c"
+        },
+        "hc5": {
+          "count": 2,
+          "sha256": "7434f7c078dc8f1ced9e153ee2d5e9abcf41348f8974b331ec5c06d912027b7c"
+        },
+        "fast": {
+          "count": 2,
+          "sha256": "7434f7c078dc8f1ced9e153ee2d5e9abcf41348f8974b331ec5c06d912027b7c"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true
+      },
+      {
+        "kind": "sequence",
+        "id": "s7-restore-all",
+        "ts7": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hc5": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fast": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exact": true,
+        "locations": true,
+        "consistent": true,
+        "restored": true
+      }
+    ]
+  }
+}

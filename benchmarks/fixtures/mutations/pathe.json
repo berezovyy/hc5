@@ -1,0 +1,232 @@
+{
+  "repo": "pathe",
+  "mutations": [
+    {
+      "id": "unchecked-indexed-access-alias-slice",
+      "category": "indexed-access",
+      "description": "Remove optional chaining on aliases[key]?.startsWith under noUncheckedIndexedAccess (TS2532)",
+      "edits": [
+        {
+          "file": "src/utils.ts",
+          "find": "      if (aliases[key]?.startsWith(alias) && pathSeparators.has(aliases[key][alias.length])) {",
+          "replace": "      if (aliases[key].startsWith(alias) && pathSeparators.has(aliases[key][alias.length])) {"
+        }
+      ]
+    },
+    {
+      "id": "wrong-delimiter-union-literal",
+      "category": "assignability",
+      "description": "Return invalid literal '/' for delimiter: ';' | ':' (TS2322)",
+      "edits": [
+        {
+          "file": "src/index.ts",
+          "find": "  globalThis.process?.platform === \"win32\" ? \";\" : \":\")();",
+          "replace": "  globalThis.process?.platform === \"win32\" ? \";\" : \"/\")();"
+        }
+      ]
+    },
+    {
+      "id": "mix-invalid-arg-literal",
+      "category": "assignability",
+      "description": "Pass invalid delimiter '/' to mix() expecting ';' | ':' (TS2345)",
+      "edits": [
+        {
+          "file": "src/index.ts",
+          "find": "export const posix = /* @__PURE__ */ mix(\":\") as NodePath[\"posix\"];",
+          "replace": "export const posix = /* @__PURE__ */ mix(\"/\") as NodePath[\"posix\"];"
+        }
+      ]
+    },
+    {
+      "id": "normalize-return-number",
+      "category": "functions-return",
+      "description": "Return number from normalize: typeof path.normalize expecting string (TS2322)",
+      "edits": [
+        {
+          "file": "src/_path.ts",
+          "find": "  if (path.length === 0) {\n    return \".\";\n  }",
+          "replace": "  if (path.length === 0) {\n    return 0;\n  }"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-export-normalize-windows-param",
+      "category": "cross-file-exports",
+      "description": "Change normalizeWindowsPath param type to number in src/_internal.ts (cross-file cascade)",
+      "edits": [
+        {
+          "file": "src/_internal.ts",
+          "find": "export function normalizeWindowsPath(input = \"\") {",
+          "replace": "export function normalizeWindowsPath(input: number) {"
+        }
+      ]
+    },
+    {
+      "id": "reverse-resolve-return-type-mismatch",
+      "category": "functions-return",
+      "description": "Change reverseResolveAlias return annotation from string[] to number[] (TS2322)",
+      "edits": [
+        {
+          "file": "src/utils.ts",
+          "find": "export function reverseResolveAlias(path: string, aliases: Record<string, string>): string[] {",
+          "replace": "export function reverseResolveAlias(path: string, aliases: Record<string, string>): number[] {"
+        }
+      ]
+    },
+    {
+      "id": "filename-null-guard-removed",
+      "category": "nullability",
+      "description": "Remove !base guard before base.lastIndexOf('.') in filename() (TS18048)",
+      "edits": [
+        {
+          "file": "src/utils.ts",
+          "find": "  if (!base) {\n    return undefined;\n  }",
+          "replace": "  // guard removed"
+        }
+      ]
+    },
+    {
+      "id": "join-wrong-segment-method",
+      "category": "property-access",
+      "description": "Call nonexistent method seg.nonExistent() on string in join() (TS2339)",
+      "edits": [
+        {
+          "file": "src/_path.ts",
+          "find": "        path += seg.slice(1);",
+          "replace": "        path += seg.nonExistent(1);"
+        }
+      ]
+    },
+    {
+      "id": "proxy-invalid-as-cast-without-unknown",
+      "category": "type-assertions",
+      "description": "Remove intermediate 'as unknown' before casting Proxy to NodePath (TS2352)",
+      "edits": [
+        {
+          "file": "src/index.ts",
+          "find": "  }) as unknown as NodePath;",
+          "replace": "  }) as NodePath;"
+        }
+      ]
+    },
+    {
+      "id": "sort-callback-wrong-return",
+      "category": "callbacks",
+      "description": "Return string instead of number from Array.prototype.sort comparator (TS2322)",
+      "edits": [
+        {
+          "file": "src/utils.ts",
+          "find": "  return matches.sort((a, b) => b.length - a.length);",
+          "replace": "  return matches.sort((a, b) => a + b);"
+        }
+      ]
+    },
+    {
+      "id": "const-sep-reassignment",
+      "category": "strictness",
+      "description": "Reassign exported const sep (TS2588)",
+      "edits": [
+        {
+          "file": "src/_path.ts",
+          "find": "export const sep = \"/\";",
+          "replace": "export const sep = \"/\";\nsep = \"\\\\\";"
+        }
+      ]
+    },
+    {
+      "id": "non-iterable-for-of-number",
+      "category": "iterators",
+      "description": "Iterate over number with for..of in join() (TS2488)",
+      "edits": [
+        {
+          "file": "src/_path.ts",
+          "find": "  for (const seg of segments) {",
+          "replace": "  for (const seg of segments.length) {"
+        }
+      ]
+    },
+    {
+      "id": "import-type-path-used-as-value",
+      "category": "modules-imports",
+      "description": "Use type-only imported 'path' as a runtime value (TS1361)",
+      "edits": [
+        {
+          "file": "src/_path.ts",
+          "find": "export const sep = \"/\";",
+          "replace": "export const sep = path.sep;"
+        }
+      ]
+    },
+    {
+      "id": "tsconfig-disable-strict-null-checks",
+      "category": "tsconfig",
+      "description": "Toggle noUnusedLocals: true in tsconfig.json (config change invalidates --fast snapshot)",
+      "edits": [
+        {
+          "file": "tsconfig.json",
+          "find": "\"strict\": true,",
+          "replace": "\"strict\": true,\n    \"noUnusedLocals\": true,"
+        }
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "id": "s1-atomic-utils-edit",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/utils.ts",
+          "find": "  return matches.sort((a, b) => b.length - a.length);",
+          "replace": "  return matches.sort((a, b) => a + b);"
+        }
+      ]
+    },
+    {
+      "id": "s2-second-file-edit",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/index.ts",
+          "find": "export const posix = /* @__PURE__ */ mix(\":\") as NodePath[\"posix\"];",
+          "replace": "export const posix = /* @__PURE__ */ mix(\"/\") as NodePath[\"posix\"];"
+        }
+      ]
+    },
+    {
+      "id": "s3-cross-file-export-break",
+      "edits": [
+        {
+          "file": "src/_internal.ts",
+          "find": "export function normalizeWindowsPath(input = \"\") {",
+          "replace": "export function normalizeWindowsPath(input: number) {"
+        }
+      ]
+    },
+    {
+      "id": "s4-fix-internal-leave-others",
+      "edits": [
+        {
+          "file": "src/_internal.ts",
+          "find": "export function normalizeWindowsPath(input: number) {",
+          "replace": "export function normalizeWindowsPath(input = \"\") {"
+        }
+      ]
+    },
+    {
+      "id": "s5-add-broken-file",
+      "edits": [
+        {
+          "file": "src/_planted_tmp.ts",
+          "op": "write",
+          "content": "import { join } from './_path';\nexport const badJoin: number = join('a', 'b');\n"
+        }
+      ]
+    },
+    {
+      "id": "s6-delete-tmp-and-restore-all",
+      "restore_all": true,
+      "atomic": true
+    }
+  ]
+}

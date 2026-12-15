@@ -1,0 +1,417 @@
+{
+  "repo": "react-vite",
+  "mutations": [
+    {
+      "id": "assignability-wrong-arg",
+      "category": "assignability",
+      "description": "Pass number where string format argument is expected in dayjs().format()",
+      "edits": [
+        {
+          "file": "src/utils/format.ts",
+          "find": "dayjs(date).format('MMMM D, YYYY h:mm A')",
+          "replace": "dayjs(date).format(12345)"
+        }
+      ]
+    },
+    {
+      "id": "export-param-type-break",
+      "category": "cross-file-export",
+      "description": "Change exported formatDate parameter from number to string (breaks downstream callers)",
+      "edits": [
+        {
+          "file": "src/utils/format.ts",
+          "find": "export const formatDate = (date: number) =>",
+          "replace": "export const formatDate = (date: string) =>"
+        }
+      ]
+    },
+    {
+      "id": "strict-null-removed-guard",
+      "category": "nullability-narrowing",
+      "description": "Remove null guard before accessing discussion.title (TS18048)",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/app/routes/app/discussions/discussion.tsx",
+          "find": "  if (!discussion) return null;\n",
+          "replace": "  // guard removed\n"
+        }
+      ]
+    },
+    {
+      "id": "jsx-missing-required-prop",
+      "category": "jsx-tsx",
+      "description": "Omit required title prop on <ContentLayout>",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/app/routes/app/discussions/discussion.tsx",
+          "find": "<ContentLayout title={discussion.title}>",
+          "replace": "<ContentLayout>"
+        }
+      ]
+    },
+    {
+      "id": "jsx-wrong-prop-literal",
+      "category": "jsx-tsx",
+      "description": "Pass invalid union literal size='huge' to <Spinner>",
+      "edits": [
+        {
+          "file": "src/app/routes/app/discussions/discussion.tsx",
+          "find": "<Spinner size=\"lg\" />",
+          "replace": "<Spinner size=\"huge\" />"
+        }
+      ]
+    },
+    {
+      "id": "jsx-excess-unknown-prop",
+      "category": "jsx-tsx",
+      "description": "Pass unknown excess prop bogusProp to <Spinner>",
+      "edits": [
+        {
+          "file": "src/components/ui/button/button.tsx",
+          "find": "<Spinner size=\"sm\" className=\"text-current\" />",
+          "replace": "<Spinner size=\"sm\" className=\"text-current\" bogusProp={123} />"
+        }
+      ]
+    },
+    {
+      "id": "interface-export-prop-removed",
+      "category": "cross-file-export",
+      "description": "Remove title property from shared Discussion type (cross-file cascade)",
+      "edits": [
+        {
+          "file": "src/types/api.ts",
+          "find": "export type Discussion = Entity<{\n  title: string;\n",
+          "replace": "export type Discussion = Entity<{\n"
+        }
+      ]
+    },
+    {
+      "id": "union-widening-export",
+      "category": "cross-file-export",
+      "description": "Widen User.role union with 'GUEST' (breaks stricter RoleTypes consumer)",
+      "edits": [
+        {
+          "file": "src/types/api.ts",
+          "find": "  role: 'ADMIN' | 'USER';",
+          "replace": "  role: 'ADMIN' | 'USER' | 'GUEST';"
+        }
+      ]
+    },
+    {
+      "id": "non-overlapping-comparison",
+      "category": "narrowing",
+      "description": "Compare user.role union against impossible literal 'SUPERADMIN' (TS2367)",
+      "edits": [
+        {
+          "file": "src/lib/authorization.tsx",
+          "find": "if (user.role === 'ADMIN') {",
+          "replace": "if (user.role === 'SUPERADMIN') {"
+        }
+      ]
+    },
+    {
+      "id": "object-prop-union-mismatch",
+      "category": "object-shapes",
+      "description": "Pass invalid literal in array property allowedRoles: ['BOGUS']",
+      "edits": [
+        {
+          "file": "src/lib/authorization.tsx",
+          "find": "canAccess = checkAccess({ allowedRoles });",
+          "replace": "canAccess = checkAccess({ allowedRoles: ['BOGUS'] });"
+        }
+      ]
+    },
+    {
+      "id": "zod-generic-schema-break",
+      "category": "generics",
+      "description": "Change Zod schema title field from z.string() to z.number() (z.infer propagation)",
+      "edits": [
+        {
+          "file": "src/features/discussions/api/create-discussion.ts",
+          "find": "  title: z.string().min(1, 'Required'),",
+          "replace": "  title: z.number(),"
+        }
+      ]
+    },
+    {
+      "id": "async-missing-await",
+      "category": "functions-async",
+      "description": "Remove await before Promise.all(promises) when destructuring tuple",
+      "edits": [
+        {
+          "file": "src/app/routes/app/discussions/discussion.tsx",
+          "find": "const [discussion, comments] = await Promise.all(promises);",
+          "replace": "const [discussion, comments] = Promise.all(promises);"
+        }
+      ]
+    },
+    {
+      "id": "missing-named-export",
+      "category": "modules-imports",
+      "description": "Remove Button from named exports (TS2305 in consumers)",
+      "edits": [
+        {
+          "file": "src/components/ui/button/button.tsx",
+          "find": "export { Button, buttonVariants };",
+          "replace": "export { buttonVariants };"
+        }
+      ]
+    },
+    {
+      "id": "const-reassignment",
+      "category": "strictness",
+      "description": "Reassign const variable POLICIES (TS2588)",
+      "edits": [
+        {
+          "file": "src/lib/authorization.tsx",
+          "find": "export const Authorization = ({",
+          "replace": "POLICIES = {} as any;\nexport const Authorization = ({"
+        }
+      ]
+    },
+    {
+      "id": "function-arity-extra-args",
+      "category": "functions-async",
+      "description": "Pass extra unexpected arguments to getDiscussionsQueryOptions()",
+      "edits": [
+        {
+          "file": "src/features/discussions/api/create-discussion.ts",
+          "find": "queryKey: getDiscussionsQueryOptions().queryKey,",
+          "replace": "queryKey: getDiscussionsQueryOptions({ page: 1 }, 'extra').queryKey,"
+        }
+      ]
+    },
+    {
+      "id": "syntax-missing-paren",
+      "category": "syntax",
+      "description": "Introduce real syntax error (missing closing paren)",
+      "edits": [
+        {
+          "file": "src/utils/format.ts",
+          "find": "dayjs(date).format('MMMM D, YYYY h:mm A');",
+          "replace": "dayjs(date).format('MMMM D, YYYY h:mm A';"
+        }
+      ]
+    },
+    {
+      "id": "zod-schema-field-renamed",
+      "category": "generics",
+      "description": "Rename title -> headline in Zod schema (breaks Form register/errors via z.infer)",
+      "edits": [
+        {
+          "file": "src/features/discussions/api/create-discussion.ts",
+          "find": "  title: z.string().min(1, 'Required'),",
+          "replace": "  headline: z.string().min(1, 'Required'),"
+        }
+      ]
+    },
+    {
+      "id": "jsx-mutually-exclusive-props",
+      "category": "jsx-tsx",
+      "description": "Pass both mutually-exclusive union props allowedRoles and policyCheck to <Authorization>",
+      "edits": [
+        {
+          "file": "src/features/discussions/components/create-discussion.tsx",
+          "find": "<Authorization allowedRoles={[ROLES.ADMIN]}>",
+          "replace": "<Authorization allowedRoles={[ROLES.ADMIN]} policyCheck={true}>"
+        }
+      ]
+    },
+    {
+      "id": "generic-form-callback-param",
+      "category": "generics",
+      "description": "Assign inferred Zod form callback values.title (string) to number",
+      "edits": [
+        {
+          "file": "src/features/discussions/components/create-discussion.tsx",
+          "find": "createDiscussionMutation.mutate({ data: values });",
+          "replace": "const bad: number = values.title;\n            void bad;\n            createDiscussionMutation.mutate({ data: values });"
+        }
+      ]
+    },
+    {
+      "id": "duplicate-block-identifier",
+      "category": "strictness",
+      "description": "Redeclare block-scoped const variable (TS2451)",
+      "edits": [
+        {
+          "file": "src/utils/format.ts",
+          "find": "export const formatDate = (date: number) =>",
+          "replace": "const dup = 1;\nconst dup = 2;\nvoid dup;\nexport const formatDate = (date: number) =>"
+        }
+      ]
+    },
+    {
+      "id": "unresolved-module-path",
+      "category": "modules-imports",
+      "description": "Import from nonexistent relative module (TS2307)",
+      "edits": [
+        {
+          "file": "src/utils/format.ts",
+          "find": "import { default as dayjs } from 'dayjs';",
+          "replace": "import { default as dayjs } from 'dayjs';\nimport { missing } from './does-not-exist';"
+        }
+      ]
+    },
+    {
+      "id": "import-type-as-value-tsx",
+      "category": "modules-imports",
+      "description": "Use type-only imported VariantProps as runtime value (TS2693)",
+      "edits": [
+        {
+          "file": "src/components/ui/button/button.tsx",
+          "find": "Button.displayName = 'Button';",
+          "replace": "void VariantProps;\nButton.displayName = 'Button';"
+        }
+      ]
+    },
+    {
+      "id": "generic-jsx-table-invalid-keyof-field",
+      "category": "jsx-generics",
+      "description": "Pass invalid keyof Discussion field name to generic <Table> columns prop",
+      "edits": [
+        {
+          "file": "src/features/discussions/components/discussions-list.tsx",
+          "find": "          title: 'Title',\n          field: 'title',",
+          "replace": "          title: 'Title',\n          field: 'nonexistentField',"
+        }
+      ]
+    },
+    {
+      "id": "generic-jsx-cell-wrong-return",
+      "category": "jsx-generics",
+      "description": "Return string instead of React.ReactElement from generic <Table> Cell callback",
+      "edits": [
+        {
+          "file": "src/features/discussions/components/discussions-list.tsx",
+          "find": "            return <span>{formatDate(createdAt)}</span>;",
+          "replace": "            return formatDate(createdAt);"
+        }
+      ]
+    },
+    {
+      "id": "optional-callback-call-without-chain",
+      "category": "nullability-narrowing",
+      "description": "Invoke optional onDiscussionPrefetch callback without ?. (TS2722)",
+      "edits": [
+        {
+          "file": "src/features/discussions/components/discussions-list.tsx",
+          "find": "                  onDiscussionPrefetch?.(id);",
+          "replace": "                  onDiscussionPrefetch(id);"
+        }
+      ]
+    },
+    {
+      "id": "table-constraint-missing-base-entity",
+      "category": "jsx-generics",
+      "description": "Pass data items missing BaseEntity properties to generic <Table>",
+      "edits": [
+        {
+          "file": "src/features/discussions/components/discussions-list.tsx",
+          "find": "    <Table\n      data={discussions}",
+          "replace": "    <Table\n      data={[{ title: 'missing id' }]}"
+        }
+      ]
+    },
+    {
+      "id": "paths-readonly-as-const-mutation",
+      "category": "strictness",
+      "description": "Mutate property on `as const` config object paths.home.path (TS2540)",
+      "edits": [
+        {
+          "file": "src/features/discussions/components/discussions-list.tsx",
+          "find": "  const [searchParams] = useSearchParams();",
+          "replace": "  paths.home.path = '/other';\n  const [searchParams] = useSearchParams();"
+        }
+      ]
+    },
+    {
+      "id": "react-vite-tsconfig-no-unused-locals",
+      "category": "tsconfig",
+      "description": "Enable noUnusedLocals in react-vite tsconfig.json and plant unused local (tests config invalidation)",
+      "edits": [
+        {
+          "file": "tsconfig.json",
+          "find": "    \"strict\": true,",
+          "replace": "    \"strict\": true,\n    \"noUnusedLocals\": true,"
+        },
+        {
+          "file": "src/utils/format.ts",
+          "find": "export const formatDate = (date: number) =>",
+          "replace": "const unusedHelper = 42;\nexport const formatDate = (date: number) =>"
+        }
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "id": "s1-body-atomic",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/app/routes/app/discussions/discussion.tsx",
+          "find": "<Spinner size=\"lg\" />",
+          "replace": "<Spinner size=\"huge\" />"
+        }
+      ]
+    },
+    {
+      "id": "s2-second-file",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/utils/format.ts",
+          "find": "dayjs(date).format('MMMM D, YYYY h:mm A')",
+          "replace": "dayjs(date).format(999)"
+        }
+      ]
+    },
+    {
+      "id": "s3-export-break",
+      "edits": [
+        {
+          "file": "src/types/api.ts",
+          "find": "  role: 'ADMIN' | 'USER';",
+          "replace": "  role: 'ADMIN' | 'USER' | 'GUEST';"
+        }
+      ]
+    },
+    {
+      "id": "s4-partial-revert-api",
+      "edits": [
+        {
+          "file": "src/types/api.ts",
+          "find": "  role: 'ADMIN' | 'USER' | 'GUEST';",
+          "replace": "  role: 'ADMIN' | 'USER';"
+        }
+      ]
+    },
+    {
+      "id": "s5-add-new-tsx-file",
+      "edits": [
+        {
+          "file": "src/utils/_planted_tmp.tsx",
+          "op": "write",
+          "content": "import { Spinner } from '@/components/ui/spinner';\nexport const BadTmp = () => <Spinner size=\"gigantic\" />;\n"
+        }
+      ]
+    },
+    {
+      "id": "s6-fix-new-tsx-file",
+      "edits": [
+        {
+          "file": "src/utils/_planted_tmp.tsx",
+          "op": "write",
+          "content": "import { Spinner } from '@/components/ui/spinner';\nexport const BadTmp = () => <Spinner size=\"md\" />;\n"
+        }
+      ]
+    },
+    {
+      "id": "s7-restore-all",
+      "restore_all": true,
+      "atomic": true
+    }
+  ]
+}

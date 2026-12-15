@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="142" viewBox="0 0 840 142" role="img" aria-labelledby="title">
+<title id="title">Benchmark highlights</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="838.00" height="140" rx="16" fill="#0d1117" stroke="#303945"/>
+<text x="140" y="61" text-anchor="middle" font-size="45" font-weight="750" fill="#50f5a2">13.5×</text>
+<text x="140" y="92" text-anchor="middle" font-size="19" font-weight="650" fill="#f0f6fc">Faster than TS 7</text>
+<text x="140" y="116" text-anchor="middle" font-size="16" font-weight="450" fill="#afbdca">Geometric mean</text>
+<rect x="280" y="28" width="1.00" height="86" rx="0" fill="#303945"/>
+<text x="420" y="61" text-anchor="middle" font-size="45" font-weight="750" fill="#50f5a2">89%</text>
+<text x="420" y="92" text-anchor="middle" font-size="19" font-weight="650" fill="#f0f6fc">Less peak RAM</text>
+<text x="420" y="116" text-anchor="middle" font-size="16" font-weight="450" fill="#afbdca">Best case vs TS 7</text>
+<rect x="560" y="28" width="1.00" height="86" rx="0" fill="#303945"/>
+<text x="700" y="61" text-anchor="middle" font-size="45" font-weight="750" fill="#50f5a2">200/200</text>
+<text x="700" y="92" text-anchor="middle" font-size="19" font-weight="650" fill="#f0f6fc">Diagnostic matches</text>
+<text x="700" y="116" text-anchor="middle" font-size="16" font-weight="450" fill="#afbdca">Code and location</text>
+</svg>

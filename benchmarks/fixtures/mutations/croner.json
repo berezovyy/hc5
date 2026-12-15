@@ -1,0 +1,400 @@
+{
+  "mutations": [
+    {
+      "id": "string-literal-union-typo",
+      "category": "literal-unions",
+      "description": "Assign invalid string literal to CronMode union in CronPattern constructor (TS2322)",
+      "edits": [
+        {
+          "file": "src/pattern.ts",
+          "find": "    this.mode = options?.mode ?? \"auto\";",
+          "replace": "    this.mode = options?.mode ?? \"4-part\";"
+        }
+      ]
+    },
+    {
+      "id": "fixed-time-rule-union-mismatch",
+      "category": "literal-unions",
+      "description": "Assign invalid CronFixedTimeRule literal (TS2322)",
+      "edits": [
+        {
+          "file": "src/pattern.ts",
+          "find": "    this.fixedTimeRule = options?.fixedTimeRule ?? \"single-value\";",
+          "replace": "    this.fixedTimeRule = options?.fixedTimeRule ?? \"always\";"
+        }
+      ]
+    },
+    {
+      "id": "definite-assignment-class-field",
+      "category": "classes-definite-assignment",
+      "description": "Omit initialization of required boolean field isFixedTime (TS2564)",
+      "edits": [
+        {
+          "file": "src/pattern.ts",
+          "find": "    this.isFixedTime = false;\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "id": "private-member-external-access",
+      "category": "classes-visibility",
+      "description": "Access private method pattern.parse() outside CronPattern class (TS2341)",
+      "edits": [
+        {
+          "file": "src/croner.ts",
+          "find": "  private getTz(): string | number | undefined {",
+          "replace": "  private getTz(): string | number | undefined {\n    this._states.pattern.parse();"
+        }
+      ]
+    },
+    {
+      "id": "const-reassignment",
+      "category": "const-immutability",
+      "description": "Reassign const MS_PER_DAY (TS2588)",
+      "edits": [
+        {
+          "file": "src/croner.ts",
+          "find": "const maxDelay: number = 30 * 1000;",
+          "replace": "const maxDelay: number = 30 * 1000;\nMS_PER_DAY = 0;"
+        }
+      ]
+    },
+    {
+      "id": "arithmetic-operand-type-error",
+      "category": "operators",
+      "description": "Subtract string from number in utcTime (TS2363)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  return earlyYear ? ms - GREGORIAN_CYCLE_MS : ms;",
+          "replace": "  return earlyYear ? ms - \"1000\" : ms;"
+        }
+      ]
+    },
+    {
+      "id": "default-param-type-mismatch",
+      "category": "functions-params",
+      "description": "Pass string to number parameter of Date.UTC in utcTime (TS2345)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "    earlyYear ? year + 400 : year,",
+          "replace": "    earlyYear ? String(year + 400) : year,"
+        }
+      ]
+    },
+    {
+      "id": "return-type-mismatch-calendar",
+      "category": "functions-return",
+      "description": "Return boolean instead of number from utcTime (TS2322)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  return earlyYear ? ms - GREGORIAN_CYCLE_MS : ms;",
+          "replace": "  return earlyYear;"
+        }
+      ]
+    },
+    {
+      "id": "type-predicate-not-assignable-to-param",
+      "category": "narrowing-predicates",
+      "description": "Return string instead of boolean from type guard isFunction (TS2322)",
+      "edits": [
+        {
+          "file": "src/utils.ts",
+          "find": "  return typeof v === \"function\";",
+          "replace": "  return typeof v;"
+        }
+      ]
+    },
+    {
+      "id": "non-iterable-for-of",
+      "category": "iteration",
+      "description": "Iterate over number with for..of in utcTime (TS2488)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  for (const _x of year) { void _x; }\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "interface-property-required-break",
+      "category": "cross-file-interfaces",
+      "description": "Add required property to CronDescribeLanguage interface breaking english & swedish objects",
+      "edits": [
+        {
+          "file": "src/describe.ts",
+          "find": "  everyMinute: string;",
+          "replace": "  everyMinute: string;\n  missingRequiredPhrase: string;"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-utctime-return-break",
+      "category": "cross-file-exports",
+      "description": "Change utcTime return type from number to string breaking callers across date/timezone",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  millisecond = 0,\n): number {",
+          "replace": "  millisecond = 0,\n): string {"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-cronmode-narrow-break",
+      "category": "cross-file-types",
+      "description": "Remove 'auto' from CronMode union breaking defaults and switches",
+      "edits": [
+        {
+          "file": "src/pattern.ts",
+          "find": "type CronMode = \"auto\" | \"5-part\" | \"6-part\" | \"7-part\" | \"5-or-6-parts\" | \"6-or-7-parts\";",
+          "replace": "type CronMode = \"5-part\" | \"6-part\" | \"7-part\" | \"5-or-6-parts\" | \"6-or-7-parts\";"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-cronoptions-paused",
+      "category": "cross-file-types",
+      "description": "Change CronOptions.paused from boolean to number breaking options/croner consumers",
+      "edits": [
+        {
+          "file": "src/options.ts",
+          "find": "  paused?: boolean;",
+          "replace": "  paused?: number;"
+        }
+      ]
+    },
+    {
+      "id": "missing-ts-extension-import",
+      "category": "module-resolution",
+      "description": "Import nonexistent module path from croner.ts (TS2307)",
+      "edits": [
+        {
+          "file": "src/croner.ts",
+          "find": "import { CronDate } from \"./date.ts\";",
+          "replace": "import { CronDate } from \"./does-not-exist.ts\";"
+        }
+      ]
+    },
+    {
+      "id": "tsconfig-no-unused-locals-toggle",
+      "category": "tsconfig-options",
+      "description": "Enable noUnusedLocals in tsconfig.json and plant unused local in calendar.ts (TS6133)",
+      "edits": [
+        {
+          "file": "tsconfig.json",
+          "find": "    \"strict\": true,",
+          "replace": "    \"strict\": true,\n    \"noUnusedLocals\": true,"
+        },
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  const unusedPlantedLocal = 42;\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "readonly-getter-assign",
+      "category": "classes-accessors",
+      "description": "Assign to getter-only property (TS2540)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  const _ro = { get x() { return 1; } };\n  _ro.x = 2;\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "this-before-super-derived",
+      "category": "classes-super",
+      "description": "Reference this before super() in derived class constructor (TS17009)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  class _A { x = 1; }\n  class _B extends _A { constructor() { this.x = 2; super(); } }\n  void _B;\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "in-operator-primitive-rhs",
+      "category": "operators",
+      "description": "Use primitive number on RHS of 'in' operator (TS2322 / TS2361)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  const _has = 'a' in year;\n  void _has;\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "async-missing-return-branch",
+      "category": "functions-async",
+      "description": "Async function returning Promise<number> lacks return on else branch (TS2366)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  async function _maybe(flag: boolean): Promise<number> { if (flag) { return 1; } }\n  void _maybe;\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "for-await-non-async-iterable",
+      "category": "iteration-async",
+      "description": "for-await-of over non-iterable number (TS2504)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  async function _loop() { for await (const _x of year) { void _x; } }\n  void _loop;\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "generator-yield-wrong-type",
+      "category": "generators",
+      "description": "Generator<number> yielding a string (TS2322)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  function* _gen(): Generator<number> { yield \"bad\"; }\n  void _gen;\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "this-parameter-mismatch",
+      "category": "functions-this",
+      "description": "Invoke method with incompatible this context (TS2684)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  function _needNum(this: { a: number }) { return this.a; }\n  const _obj = { a: \"bad\", f: _needNum };\n  _obj.f();\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "overload-no-match-call",
+      "category": "calls-overloads",
+      "description": "Call overloaded function with unsupported boolean argument (TS2769)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  function _ov(x: number): number;\n  function _ov(x: string): string;\n  function _ov(x: number | string) { return x; }\n  _ov(true);\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "enum-nominal-incompatibility",
+      "category": "enums",
+      "description": "Assign member of enum E2 to enum E1 (TS2322)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  enum _E1 { A }\n  enum _E2 { A }\n  const _e: _E1 = _E2.A;\n  void _e;\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "union-of-functions-call-intersection-params",
+      "category": "calls-union",
+      "description": "Call union of functions with incompatible param types -> never (TS2345)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  const _uf = ((a: number) => { void a; }) as ((a: number) => void) | ((a: string) => void);\n  _uf(1);\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    },
+    {
+      "id": "conditional-rest-tuple-widening-false-positive-guard",
+      "category": "generics-inference",
+      "description": "Conditional rest parameter ...args: undefined extends V ? [] | [V] : [V] must widen fresh literals (valid TS -> 0 errors)",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  const earlyYear = year >= 0 && year < 100;",
+          "replace": "  const _atom = <V>(..._a: undefined extends V ? [] | [V] : [V]): { set(v: V): void } => ({ set() {} });\n  const _s = _atom(\"init\");\n  _s.set(\"other\");\n  const earlyYear = year >= 0 && year < 100;"
+        }
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "id": "s1-atomic-literal",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "src/pattern.ts",
+          "find": "    this.mode = options?.mode ?? \"auto\";",
+          "replace": "    this.mode = options?.mode ?? \"4-part\";"
+        }
+      ]
+    },
+    {
+      "id": "s2-second-file",
+      "edits": [
+        {
+          "file": "src/helpers/calendar.ts",
+          "find": "  return earlyYear ? ms - GREGORIAN_CYCLE_MS : ms;",
+          "replace": "  return earlyYear;"
+        }
+      ]
+    },
+    {
+      "id": "s3-cross-file-interface",
+      "edits": [
+        {
+          "file": "src/describe.ts",
+          "find": "  everyMinute: string;",
+          "replace": "  everyMinute: string;\n  missingRequiredPhrase: string;"
+        }
+      ]
+    },
+    {
+      "id": "s4-revert-interface",
+      "edits": [
+        {
+          "file": "src/describe.ts",
+          "find": "  everyMinute: string;\n  missingRequiredPhrase: string;",
+          "replace": "  everyMinute: string;"
+        }
+      ]
+    },
+    {
+      "id": "s5-add-new-file-with-error",
+      "edits": [
+        {
+          "op": "write",
+          "file": "src/helpers/_planted_temp.ts",
+          "content": "export const badTemp: number = 'oops';\n"
+        }
+      ]
+    },
+    {
+      "id": "s6-delete-new-file",
+      "edits": [
+        {
+          "op": "delete",
+          "file": "src/helpers/_planted_temp.ts"
+        }
+      ]
+    },
+    {
+      "id": "s7-restore-all",
+      "restore_all": true,
+      "atomic": true
+    }
+  ]
+}

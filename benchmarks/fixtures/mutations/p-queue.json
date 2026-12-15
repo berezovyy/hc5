@@ -1,0 +1,380 @@
+{
+  "repo": "p-queue",
+  "mutations": [
+    {
+      "id": "readonly-array-mutation",
+      "category": "object-shapes",
+      "description": "Mutate readonly T[] parameter via array.push(value) (TS2339)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\tarray.push(value);\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "return-type-mismatch",
+      "category": "assignability",
+      "description": "Return string from lowerBound(): number (TS2322)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\treturn first;",
+          "replace": "\treturn String(first);"
+        }
+      ]
+    },
+    {
+      "id": "class-implements-missing-method",
+      "category": "classes-oop",
+      "description": "Rename dequeue() in PriorityQueue breaking implements Queue<...> (TS2420)",
+      "edits": [
+        {
+          "file": "source/priority-queue.ts",
+          "find": "\tdequeue(): RunFunction | undefined {",
+          "replace": "\tdequeueBroken(): RunFunction | undefined {"
+        }
+      ]
+    },
+    {
+      "id": "private-field-readonly-assign",
+      "category": "classes-oop",
+      "description": "Reassign readonly #queue private field (TS2540)",
+      "edits": [
+        {
+          "file": "source/priority-queue.ts",
+          "find": "\t\tthis.#queue.splice(0, this.#head);",
+          "replace": "\t\tthis.#queue = [];\n\t\tthis.#queue.splice(0, this.#head);"
+        }
+      ]
+    },
+    {
+      "id": "private-field-nonexistent",
+      "category": "classes-oop",
+      "description": "Access nonexistent #doesNotExist private field on this (TS2339)",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "source/priority-queue.ts",
+          "find": "\tget size(): number {\n\t\treturn this.#queue.length - this.#head;",
+          "replace": "\tget size(): number {\n\t\treturn this.#queue.length - this.#doesNotExist;"
+        }
+      ]
+    },
+    {
+      "id": "getter-wrong-return",
+      "category": "classes-oop",
+      "description": "Return boolean from getter get size(): number",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "source/priority-queue.ts",
+          "find": "\tget size(): number {\n\t\treturn this.#queue.length - this.#head;",
+          "replace": "\tget size(): number {\n\t\treturn this.#queue.length > this.#head;"
+        }
+      ]
+    },
+    {
+      "id": "overload-implementation-incompatible",
+      "category": "functions-async",
+      "description": "Break remove() implementation signature so it is incompatible with its overloads (TS2394)",
+      "edits": [
+        {
+          "file": "source/priority-queue.ts",
+          "find": "\tremove(idOrRun: string | RunFunction): void {",
+          "replace": "\tremove(idOrRun: string): void {"
+        }
+      ]
+    },
+    {
+      "id": "unchecked-indexed-access-null",
+      "category": "nullability-narrowing",
+      "description": "Remove non-null assertion on array[it]! under noUncheckedIndexedAccess",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "if (comparator(array[it]!, value) <= 0) {",
+          "replace": "if (comparator(array[it], value) <= 0) {"
+        }
+      ]
+    },
+    {
+      "id": "unused-local-variable",
+      "category": "strictness",
+      "description": "Declare unused local variable under noUnusedLocals (TS6133)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\tconst unusedHelper = 42;\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "type-only-import-as-value",
+      "category": "modules-imports",
+      "description": "Use type-only imported Queue as runtime value (TS1361)",
+      "edits": [
+        {
+          "file": "source/priority-queue.ts",
+          "find": "const compactionThreshold = 100;",
+          "replace": "const compactionThreshold = Queue ? 100 : 50;"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-queue-method-added",
+      "category": "cross-file-export",
+      "description": "Add required clear() method to exported Queue type in queue.ts (breaks PriorityQueue & index.ts)",
+      "edits": [
+        {
+          "file": "source/queue.ts",
+          "find": "\tremove: (id: string) => void;\n};",
+          "replace": "\tremove: (id: string) => void;\n\tclear: () => void;\n};"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-runfunction-return",
+      "category": "cross-file-export",
+      "description": "Change RunFunction return type from Promise<unknown> to number in queue.ts",
+      "edits": [
+        {
+          "file": "source/queue.ts",
+          "find": "export type RunFunction = () => Promise<unknown>;",
+          "replace": "export type RunFunction = () => number;"
+        }
+      ]
+    },
+    {
+      "id": "generic-comparator-wrong-return",
+      "category": "generics",
+      "description": "Return string from comparator callback passed to generic lowerBound<T>",
+      "edits": [
+        {
+          "file": "source/priority-queue.ts",
+          "find": "const index = lowerBound(this.#queue, element, (a, b) => a!.priority === b!.priority ? 0 : b!.priority! - a!.priority!);",
+          "replace": "const index = lowerBound(this.#queue, element, (a, b) => a!.priority === b!.priority ? '0' : b!.priority! - a!.priority!);"
+        }
+      ]
+    },
+    {
+      "id": "missing-return-path",
+      "category": "nullability-narrowing",
+      "description": "Remove fallback return -1 in #findIndex(): number (TS2366)",
+      "edits": [
+        {
+          "file": "source/priority-queue.ts",
+          "find": "\t\treturn -1;\n\t}",
+          "replace": "\t\t// missing return\n\t}"
+        }
+      ]
+    },
+    {
+      "id": "excess-property-object-literal",
+      "category": "object-shapes",
+      "description": "Pass unknown excess property to this.enqueue(..., {priority, id, bogus: true})",
+      "edits": [
+        {
+          "file": "source/priority-queue.ts",
+          "find": "this.enqueue(item!.run, {priority, id});",
+          "replace": "this.enqueue(item!.run, {priority, id, bogus: true});"
+        }
+      ]
+    },
+    {
+      "id": "strict-function-contravariance",
+      "category": "variance",
+      "description": "Assign function with narrower parameter type under strictFunctionTypes (TS2322)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\tconst _narrow: (x: {a: number; b: string}) => void = () => {};\n\tconst _wide: (x: {a: number}) => void = _narrow;\n\tvoid _wide;\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "generic-constraint-violation",
+      "category": "generics",
+      "description": "Pass type argument not satisfying extends Queue constraint to PQueue (TS2344)",
+      "edits": [
+        {
+          "file": "source/index.ts",
+          "find": "export default class PQueue<",
+          "replace": "type _BadQueue = PQueue<number>;\nexport type { _BadQueue };\nexport default class PQueue<"
+        }
+      ]
+    },
+    {
+      "id": "wrong-type-arg-count",
+      "category": "generics",
+      "description": "Supply 3 type arguments to 2-param generic PQueue (TS2558)",
+      "edits": [
+        {
+          "file": "source/index.ts",
+          "find": "export default class PQueue<",
+          "replace": "type _TooManyArgs = PQueue<PriorityQueue, QueueAddOptions, string>;\nexport type { _TooManyArgs };\nexport default class PQueue<"
+        }
+      ]
+    },
+    {
+      "id": "tuple-length-mismatch",
+      "category": "tuples",
+      "description": "Assign 3-element tuple to 2-element tuple type (TS2322)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\tconst _pair: [number, string] = [1, 'a', true];\n\tvoid _pair;\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "readonly-tuple-element-assign",
+      "category": "tuples",
+      "description": "Assign to index 0 of readonly tuple (TS2540)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\tconst _rt: readonly [number, string] = [1, 'a'];\n\t_rt[0] = 2;\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "new-on-arrow-function",
+      "category": "calls-construct",
+      "description": "Call new on non-constructable arrow function (TS2351)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\tconst _fn = () => 1;\n\tnew _fn();\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "mapped-key-remapping-missing-prop",
+      "category": "mapped-types",
+      "description": "Mapped type with 'as' key remapping missing required getter property (TS2741)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\ttype _Getters<O> = { [K in keyof O as `get${Capitalize<string & K>}`]: () => O[K] };\n\tconst _g: _Getters<{ name: string; age: number }> = { getName: () => 'x' };\n\tvoid _g;\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "conditional-infer-unwrap-mismatch",
+      "category": "conditional-generics",
+      "description": "Assign string to Unwrap<Promise<number>> conditional infer type (TS2322)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\ttype _Unwrap<U> = U extends Promise<infer R> ? R : U;\n\tconst _u: _Unwrap<Promise<number>> = 'bad';\n\tvoid _u;\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "indexed-access-contravariant-write",
+      "category": "generics-indexed",
+      "description": "Write number to generic indexed property o[k] where T has number & string props (TS2322)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\tfunction _badWrite<O extends { a: number; b: string }, K extends keyof O>(o: O, k: K, v: number) { o[k] = v; }\n\tvoid _badWrite;\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "unchecked-indexed-compound-assign",
+      "category": "unchecked-index",
+      "description": "Compound += on string[] element under noUncheckedIndexedAccess (TS2532 / valid string concat)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\tconst _arr: number[] = [1];\n\t_arr[0] += 1;\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "ctor-return-type-annotation",
+      "category": "classes-ctor",
+      "description": "Add forbidden return type annotation to class constructor (TS1093)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\tclass _BadCtor { constructor(): number { return 1; } }\n\tvoid _BadCtor;\n\tlet first = 0;"
+        }
+      ]
+    },
+    {
+      "id": "bitwise-operator-on-string",
+      "category": "operators",
+      "description": "Apply bitwise OR to string operand (TS2362)",
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\tlet first = 0;",
+          "replace": "\tconst _bits = 'abc' | 1;\n\tvoid _bits;\n\tlet first = 0;"
+        }
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "id": "s1-atomic-getter",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "source/priority-queue.ts",
+          "find": "\tget size(): number {\n\t\treturn this.#queue.length - this.#head;",
+          "replace": "\tget size(): number {\n\t\treturn this.#queue.length > this.#head;"
+        }
+      ]
+    },
+    {
+      "id": "s2-second-file",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "source/lower-bound.ts",
+          "find": "\treturn first;",
+          "replace": "\treturn String(first);"
+        }
+      ]
+    },
+    {
+      "id": "s3-export-break",
+      "edits": [
+        {
+          "file": "source/queue.ts",
+          "find": "\tremove: (id: string) => void;\n};",
+          "replace": "\tremove: (id: string) => void;\n\tclear: () => void;\n};"
+        }
+      ]
+    },
+    {
+      "id": "s4-revert-queue",
+      "edits": [
+        {
+          "file": "source/queue.ts",
+          "find": "\tremove: (id: string) => void;\n\tclear: () => void;\n};",
+          "replace": "\tremove: (id: string) => void;\n};"
+        }
+      ]
+    },
+    {
+      "id": "s5-restore-all",
+      "restore_all": true,
+      "atomic": true
+    }
+  ]
+}

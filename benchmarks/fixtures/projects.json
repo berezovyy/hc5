@@ -1,0 +1,57 @@
+{
+  "p-queue": [
+    "sindresorhus/p-queue",
+    "7f272ab5ff2254c0dc2537b7977e88ede1cd55e8",
+    "tsconfig.json"
+  ],
+  "ky": [
+    "sindresorhus/ky",
+    "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+    "tsconfig.dist.json"
+  ],
+  "jose": [
+    "panva/jose",
+    "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+    "tsconfig.json"
+  ],
+  "croner": [
+    "Hexagon/croner",
+    "e4fb04105c9f9ee365b4762bac07d634cb814054",
+    "tsconfig.json"
+  ],
+  "defu": [
+    "unjs/defu",
+    "82632b66f5914e9946edce300e10633a3d5c0cb7",
+    "tsconfig.json"
+  ],
+  "pathe": [
+    "unjs/pathe",
+    "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+    "tsconfig.json"
+  ],
+  "react-vite": [
+    "alan2207/bulletproof-react",
+    "9506629ed003a561c6627735480cce4994244bb4",
+    "tsconfig.json"
+  ],
+  "webpack": [
+    "webpack/webpack",
+    "a89102d504d9b13fefd31b5696fd4f94e933ffe5",
+    "tsconfig.json"
+  ],
+  "vscode": [
+    "microsoft/vscode",
+    "113947563a3837013dbff0095e2bf29880b5d354",
+    "tsconfig.json"
+  ],
+  "supabase": [
+    "supabase/supabase",
+    "12afe399995143a2cc699eabbbd29596f4e64945",
+    "apps/studio/tsconfig.json"
+  ],
+  "t3code": [
+    "pingdotgg/t3code",
+    "9bd1d8009a6b7c50f9dd9458e2bf27d481ff3b43",
+    "apps/server/tsconfig.json"
+  ]
+}

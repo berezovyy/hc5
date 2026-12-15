@@ -1,0 +1,316 @@
+{
+  "mutations": [
+    {
+      "id": "exact-optional-property-undefined",
+      "category": "exact-optional",
+      "description": "Assign explicit undefined to optional property without | undefined under exactOptionalPropertyTypes (TS2375)",
+      "edits": [
+        {
+          "file": "source/utils/delay.ts",
+          "find": "\treturn new Promise((resolve, reject) => {",
+          "replace": "\tconst _check: {timeout?: number} = {timeout: undefined}; void _check;\n\treturn new Promise((resolve, reject) => {"
+        }
+      ]
+    },
+    {
+      "id": "override-missing-on-error-subclass",
+      "category": "classes-override",
+      "description": "Remove override modifier on HTTPError.name under noImplicitOverride (TS4114)",
+      "edits": [
+        {
+          "file": "source/errors/HTTPError.ts",
+          "find": "\toverride name = 'HTTPError';",
+          "replace": "\tname = 'HTTPError';"
+        }
+      ]
+    },
+    {
+      "id": "missing-super-call-in-derived-ctor",
+      "category": "classes-super",
+      "description": "Remove super(...) call in HTTPError constructor (TS2377 / TS17009)",
+      "edits": [
+        {
+          "file": "source/errors/HTTPError.ts",
+          "find": "\t\tsuper(`Request failed with ${reason}: ${request.method} ${request.url}`);",
+          "replace": "\t\tvoid reason;"
+        }
+      ]
+    },
+    {
+      "id": "definite-assignment-class-field",
+      "category": "classes-definite-assignment",
+      "description": "Omit this.options initialization in HTTPError constructor (TS2564)",
+      "edits": [
+        {
+          "file": "source/errors/HTTPError.ts",
+          "find": "\t\tthis.options = options;",
+          "replace": "\t\tvoid options;"
+        }
+      ]
+    },
+    {
+      "id": "readonly-property-mutation",
+      "category": "readonly-mutability",
+      "description": "Mutate readonly options property in HTTPError constructor (TS2540)",
+      "edits": [
+        {
+          "file": "source/errors/HTTPError.ts",
+          "find": "\t\tthis.options = options;",
+          "replace": "\t\tthis.options = options;\n\t\tthis.options.method = 'GET';"
+        }
+      ]
+    },
+    {
+      "id": "expect-equal-type-assertion-break",
+      "category": "conditional-generics",
+      "description": "Add extra method to const tuple requestMethods breaking Expect<Equal<...>>",
+      "edits": [
+        {
+          "file": "source/core/constants.ts",
+          "find": "export const requestMethods = ['get', 'post', 'put', 'patch', 'head', 'delete', 'query'] as const;",
+          "replace": "export const requestMethods = ['get', 'post', 'put', 'patch', 'head', 'delete', 'query', 'trace'] as const;"
+        }
+      ]
+    },
+    {
+      "id": "readonly-const-tuple-push",
+      "category": "readonly-tuple",
+      "description": "Call .push() on readonly const tuple requestMethods (TS2339)",
+      "edits": [
+        {
+          "file": "source/utils/normalize.ts",
+          "find": "const caseInsensitiveMethods = new Set<string>([...requestMethods, 'options', 'trace']);",
+          "replace": "requestMethods.push('get');\nconst caseInsensitiveMethods = new Set<string>([...requestMethods, 'options', 'trace']);"
+        }
+      ]
+    },
+    {
+      "id": "missing-required-object-property",
+      "category": "structural-missing-prop",
+      "description": "Delete required limit property from defaultRetryOptions (TS2741)",
+      "edits": [
+        {
+          "file": "source/utils/normalize.ts",
+          "find": "\tlimit: 2,\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "id": "excess-property-in-object-literal",
+      "category": "excess-property",
+      "description": "Add unknown property to defaultRetryOptions literal (TS2353)",
+      "edits": [
+        {
+          "file": "source/utils/normalize.ts",
+          "find": "\tretryOnTimeout: false,",
+          "replace": "\tretryOnTimeout: false,\n\tunknownRetryFlag: true,"
+        }
+      ]
+    },
+    {
+      "id": "async-return-type-mismatch",
+      "category": "async-promises",
+      "description": "Return string from Promise<Response> async timeout helper (TS2322)",
+      "edits": [
+        {
+          "file": "source/utils/timeout.ts",
+          "find": "\t\t\t\tresolve(response);",
+          "replace": "\t\t\t\tresolve('not-a-response');"
+        }
+      ]
+    },
+    {
+      "id": "type-predicate-not-assignable",
+      "category": "narrowing-predicates",
+      "description": "Return string from boolean type predicate isNonNegativeNumber (TS2322)",
+      "edits": [
+        {
+          "file": "source/utils/is.ts",
+          "find": "export const isNonNegativeNumber = (value: unknown): value is number => typeof value === 'number' && value >= 0;",
+          "replace": "export const isNonNegativeNumber = (value: unknown): value is number => String(typeof value === 'number' && value >= 0);"
+        }
+      ]
+    },
+    {
+      "id": "unused-ts-expect-error",
+      "category": "directives",
+      "description": "Plant an unused @ts-expect-error directive above valid statement (TS2578)",
+      "edits": [
+        {
+          "file": "source/utils/is.ts",
+          "find": "const objectToString = Object.prototype.toString;",
+          "replace": "// @ts-expect-error should fail because next line has no error\nconst objectToString = Object.prototype.toString;"
+        }
+      ]
+    },
+    {
+      "id": "non-overlapping-comparison",
+      "category": "narrowing-overlap",
+      "description": "Compare boolean timedOut with number 0 using === (TS2367)",
+      "edits": [
+        {
+          "file": "source/utils/timeout.ts",
+          "find": "\t\t\t\tif (timedOut) {",
+          "replace": "\t\t\t\tif (timedOut === 0) {"
+        }
+      ]
+    },
+    {
+      "id": "nullish-abort-controller-unguarded",
+      "category": "strict-null-checks",
+      "description": "Remove optional chaining on AbortController | undefined (TS18048)",
+      "edits": [
+        {
+          "file": "source/utils/timeout.ts",
+          "find": "\t\t\t\tabortController?.abort();",
+          "replace": "\t\t\t\tabortController.abort();"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-export-return-break",
+      "category": "cross-file-exports",
+      "description": "Change normalizeRequestMethod return type from string to number",
+      "edits": [
+        {
+          "file": "source/utils/normalize.ts",
+          "find": "export const normalizeRequestMethod = (input: string): string =>",
+          "replace": "export const normalizeRequestMethod = (input: string): number =>"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-delay-signature-break",
+      "category": "cross-file-exports",
+      "description": "Require extra boolean parameter on exported default function delay",
+      "edits": [
+        {
+          "file": "source/utils/delay.ts",
+          "find": "\t{signal}: DelayOptions,\n): Promise<void> {",
+          "replace": "\t{signal}: DelayOptions,\n\trequiredFlag: boolean,\n): Promise<void> {\n\tvoid requiredFlag;"
+        }
+      ]
+    },
+    {
+      "id": "index-signature-incompat",
+      "category": "index-signatures",
+      "description": "Property incompatible with string index signature (TS2411)",
+      "edits": [
+        {
+          "file": "source/utils/timeout.ts",
+          "find": "export type TimeoutOptions = {",
+          "replace": "interface _BadIndex { [k: string]: number; bad: string; }\nexport type { _BadIndex };\nexport type TimeoutOptions = {"
+        }
+      ]
+    },
+    {
+      "id": "mapped-record-missing-key",
+      "category": "mapped-types",
+      "description": "Omit required key 'c' in Record<'a' | 'b' | 'c', number> (TS2741)",
+      "edits": [
+        {
+          "file": "source/utils/timeout.ts",
+          "find": "\tlet timedOut = false;",
+          "replace": "\tconst _rec: Record<'a' | 'b' | 'c', number> = {a: 1, b: 2};\n\tvoid _rec;\n\tlet timedOut = false;"
+        }
+      ]
+    },
+    {
+      "id": "protected-member-external-access",
+      "category": "classes-visibility",
+      "description": "Access protected field from outside class hierarchy (TS2445)",
+      "edits": [
+        {
+          "file": "source/utils/timeout.ts",
+          "find": "\tlet timedOut = false;",
+          "replace": "\tclass _Box { protected secret = 1; }\n\tconst _val = new _Box().secret;\n\tvoid _val;\n\tlet timedOut = false;"
+        }
+      ]
+    },
+    {
+      "id": "optional-chain-lhs-assign",
+      "category": "syntax-expressions",
+      "description": "Use optional chain on left-hand side of assignment (TS2779)",
+      "edits": [
+        {
+          "file": "source/utils/timeout.ts",
+          "find": "\t\t\t\tabortController?.abort();",
+          "replace": "\t\t\t\tabortController?.abort();\n\t\t\t\t(abortController as unknown as {x?: number})?.x = 1;"
+        }
+      ]
+    },
+    {
+      "id": "relational-operator-mismatch",
+      "category": "operators",
+      "description": "Compare string < number using relational operator (TS2365)",
+      "edits": [
+        {
+          "file": "source/utils/timeout.ts",
+          "find": "\tlet timedOut = false;",
+          "replace": "\tconst _cmp = 'abc' < 42;\n\tvoid _cmp;\n\tlet timedOut = false;"
+        }
+      ]
+    },
+    {
+      "id": "destructuring-default-mismatch",
+      "category": "destructuring",
+      "description": "Destructuring default string for number property (TS2322)",
+      "edits": [
+        {
+          "file": "source/utils/timeout.ts",
+          "find": "\tlet timedOut = false;",
+          "replace": "\tconst {timeout: _t = 'bad'}: {timeout?: number} = {};\n\tvoid _t;\n\tlet timedOut = false;"
+        }
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "id": "s1-atomic-nullish",
+      "atomic": true,
+      "edits": [
+        {
+          "file": "source/utils/timeout.ts",
+          "find": "\t\t\t\tabortController?.abort();",
+          "replace": "\t\t\t\tabortController.abort();"
+        }
+      ]
+    },
+    {
+      "id": "s2-second-file",
+      "edits": [
+        {
+          "file": "source/errors/HTTPError.ts",
+          "find": "\toverride name = 'HTTPError';",
+          "replace": "\tname = 'HTTPError';"
+        }
+      ]
+    },
+    {
+      "id": "s3-cross-file-break",
+      "edits": [
+        {
+          "file": "source/utils/delay.ts",
+          "find": "\t{signal}: DelayOptions,\n): Promise<void> {",
+          "replace": "\t{signal}: DelayOptions,\n\trequiredFlag: boolean,\n): Promise<void> {\n\tvoid requiredFlag;"
+        }
+      ]
+    },
+    {
+      "id": "s4-revert-export",
+      "edits": [
+        {
+          "file": "source/utils/delay.ts",
+          "find": "\t{signal}: DelayOptions,\n\trequiredFlag: boolean,\n): Promise<void> {\n\tvoid requiredFlag;",
+          "replace": "\t{signal}: DelayOptions,\n): Promise<void> {"
+        }
+      ]
+    },
+    {
+      "id": "s5-restore-all",
+      "restore_all": true,
+      "atomic": true
+    }
+  ]
+}

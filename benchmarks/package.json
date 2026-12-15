@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "dependencies": {
+    "@typescript/typescript-darwin-arm64": "7.0.2",
+    "@tsrs/darwin-arm64": "7.1.0-beta.tsrs6",
+    "@oven/bun-darwin-aarch64": "1.4.4",
+    "yarn": "1.22.22",
+    "pnpm": "11.13.1",
+    "pnpm-t3": "npm:pnpm@11.10.0"
+  }
+}

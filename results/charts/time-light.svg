@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="818" viewBox="0 0 840 818" role="img" aria-labelledby="title">
+<title id="title">Check time by project</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="838.00" height="816" rx="16" fill="#ffffff" stroke="#d7dee5"/>
+<rect x="28" y="24" width="16.00" height="16" rx="4" fill="#0098ab"/>
+<text x="53" y="38" text-anchor="start" font-size="18" font-weight="600" fill="#17212b">hc5 --fast (edit)</text>
+<rect x="253" y="24" width="16.00" height="16" rx="4" fill="#00af67"/>
+<text x="278" y="38" text-anchor="start" font-size="18" font-weight="600" fill="#17212b">hc5</text>
+<rect x="360" y="24" width="16.00" height="16" rx="4" fill="#a288ce"/>
+<text x="385" y="38" text-anchor="start" font-size="18" font-weight="600" fill="#17212b">bun --check</text>
+<rect x="540" y="24" width="16.00" height="16" rx="4" fill="#4987c4"/>
+<text x="565" y="38" text-anchor="start" font-size="18" font-weight="600" fill="#17212b">tsrs</text>
+<rect x="650" y="24" width="16.00" height="16" rx="4" fill="#8492a4"/>
+<text x="675" y="38" text-anchor="start" font-size="18" font-weight="600" fill="#17212b">TypeScript 7</text>
+<rect x="28" y="60" width="784.00" height="1" rx="0" fill="#d7dee5"/>
+<text x="28" y="125" text-anchor="start" font-size="18" font-weight="650" fill="#17212b">react-vite</text>
+<text x="28" y="154" text-anchor="start" font-size="19" font-weight="700" fill="#007444">9.1× faster</text>
+<rect x="205" y="80" width="52.53" height="14" rx="3" fill="#00af67"/>
+<text x="268" y="93" text-anchor="start" font-size="16" font-weight="700" fill="#007444">27.9 ms</text>
+<rect x="205" y="104" width="73.86" height="14" rx="3" fill="#0098ab"/>
+<text x="289" y="117" text-anchor="start" font-size="16" font-weight="500" fill="#506071">39.2 ms</text>
+<rect x="205" y="128" width="129.00" height="14" rx="3" fill="#a288ce"/>
+<text x="344" y="141" text-anchor="start" font-size="16" font-weight="500" fill="#506071">68.5 ms</text>
+<rect x="205" y="152" width="152.82" height="14" rx="3" fill="#4987c4"/>
+<text x="368" y="165" text-anchor="start" font-size="16" font-weight="500" fill="#506071">81.1 ms</text>
+<rect x="205" y="176" width="480.00" height="14" rx="3" fill="#8492a4"/>
+<text x="695" y="189" text-anchor="start" font-size="16" font-weight="500" fill="#506071">254.8 ms</text>
+<rect x="28" y="210" width="784.00" height="1" rx="0" fill="#d7dee5"/>
+<text x="28" y="275" text-anchor="start" font-size="18" font-weight="650" fill="#17212b">webpack library</text>
+<text x="28" y="304" text-anchor="start" font-size="19" font-weight="700" fill="#007444">15.8× faster</text>
+<rect x="207.15857821984935" y="234" width="30.81" height="6" rx="2" fill="#0098ab"/>
+<text x="248" y="243" text-anchor="start" font-size="16" font-weight="500" fill="#506071">7.7–117.4 ms</text>
+<rect x="205" y="254" width="30.45" height="14" rx="3" fill="#00af67"/>
+<text x="245" y="267" text-anchor="start" font-size="16" font-weight="700" fill="#007444">108.4 ms</text>
+<rect x="205" y="278" width="99.37" height="14" rx="3" fill="#4987c4"/>
+<text x="314" y="291" text-anchor="start" font-size="16" font-weight="500" fill="#506071">353.8 ms</text>
+<rect x="205" y="302" width="160.62" height="14" rx="3" fill="#a288ce"/>
+<text x="376" y="315" text-anchor="start" font-size="16" font-weight="500" fill="#506071">571.9 ms</text>
+<rect x="205" y="326" width="480.00" height="14" rx="3" fill="#8492a4"/>
+<text x="695" y="339" text-anchor="start" font-size="16" font-weight="500" fill="#506071">1,709.1 ms</text>
+<rect x="28" y="360" width="784.00" height="1" rx="0" fill="#d7dee5"/>
+<text x="28" y="425" text-anchor="start" font-size="18" font-weight="650" fill="#17212b">VS Code</text>
+<text x="28" y="454" text-anchor="start" font-size="19" font-weight="700" fill="#007444">12.3× faster</text>
+<rect x="205" y="380" width="1.33" height="14" rx="3" fill="#0098ab"/>
+<text x="216" y="393" text-anchor="start" font-size="16" font-weight="500" fill="#506071">20.3 ms</text>
+<rect x="205" y="404" width="38.98" height="14" rx="3" fill="#00af67"/>
+<text x="254" y="417" text-anchor="start" font-size="16" font-weight="700" fill="#007444">592.9 ms</text>
+<rect x="205" y="428" width="74.90" height="14" rx="3" fill="#a288ce"/>
+<text x="290" y="441" text-anchor="start" font-size="16" font-weight="500" fill="#506071">1,139.3 ms</text>
+<rect x="205" y="452" width="129.13" height="14" rx="3" fill="#4987c4"/>
+<text x="344" y="465" text-anchor="start" font-size="16" font-weight="500" fill="#506071">1,964.2 ms</text>
+<rect x="205" y="476" width="480.00" height="14" rx="3" fill="#8492a4"/>
+<text x="695" y="489" text-anchor="start" font-size="16" font-weight="500" fill="#506071">7,301.6 ms</text>
+<rect x="28" y="510" width="784.00" height="1" rx="0" fill="#d7dee5"/>
+<text x="28" y="575" text-anchor="start" font-size="18" font-weight="650" fill="#17212b">Supabase Studio</text>
+<text x="28" y="604" text-anchor="start" font-size="19" font-weight="700" fill="#007444">12.1× faster</text>
+<rect x="205" y="530" width="3.07" height="14" rx="3" fill="#0098ab"/>
+<text x="218" y="543" text-anchor="start" font-size="16" font-weight="500" fill="#506071">26.6 ms</text>
+<rect x="205" y="554" width="39.59" height="14" rx="3" fill="#00af67"/>
+<text x="255" y="567" text-anchor="start" font-size="16" font-weight="700" fill="#007444">342.5 ms</text>
+<rect x="205" y="578" width="77.00" height="14" rx="3" fill="#a288ce"/>
+<text x="292" y="591" text-anchor="start" font-size="16" font-weight="500" fill="#506071">666.2 ms</text>
+<rect x="205" y="602" width="129.63" height="14" rx="3" fill="#4987c4"/>
+<text x="345" y="615" text-anchor="start" font-size="16" font-weight="500" fill="#506071">1,121.5 ms</text>
+<rect x="205" y="626" width="480.00" height="14" rx="3" fill="#8492a4"/>
+<text x="695" y="639" text-anchor="start" font-size="16" font-weight="500" fill="#506071">4,152.7 ms</text>
+<rect x="28" y="660" width="784.00" height="1" rx="0" fill="#d7dee5"/>
+<text x="28" y="725" text-anchor="start" font-size="18" font-weight="650" fill="#17212b">t3code server</text>
+<text x="28" y="754" text-anchor="start" font-size="19" font-weight="700" fill="#007444">20.6× faster</text>
+<rect x="205" y="680" width="1.05" height="14" rx="3" fill="#0098ab"/>
+<text x="216" y="693" text-anchor="start" font-size="16" font-weight="500" fill="#506071">17.7 ms</text>
+<rect x="205" y="704" width="23.32" height="14" rx="3" fill="#00af67"/>
+<text x="238" y="717" text-anchor="start" font-size="16" font-weight="700" fill="#007444">392.1 ms</text>
+<rect x="205" y="728" width="52.40" height="14" rx="3" fill="#a288ce"/>
+<text x="267" y="741" text-anchor="start" font-size="16" font-weight="500" fill="#506071">881.0 ms</text>
+<rect x="205" y="752" width="85.82" height="14" rx="3" fill="#4987c4"/>
+<text x="301" y="765" text-anchor="start" font-size="16" font-weight="500" fill="#506071">1,442.9 ms</text>
+<rect x="205" y="776" width="480.00" height="14" rx="3" fill="#8492a4"/>
+<text x="695" y="789" text-anchor="start" font-size="16" font-weight="500" fill="#506071">8,070.3 ms</text>
+</svg>

@@ -1,0 +1,47 @@
+{
+  "react-vite": [
+    {
+      "file": "src/app/index.tsx",
+      "find": "export const App = () => {",
+      "replace": "function _benchEdit(): number { /* iter 1 */ return 'bench_err'; } void _benchEdit;\nexport const App = () => {"
+    }
+  ],
+  "webpack": [
+    {
+      "file": "lib/util/comparators.js",
+      "find": "\tconst map = new WeakMap();",
+      "replace": "\t/** @type {number} */ const _b = /* iter 1 */ 'bench_err'; void _b;\n\tconst map = new WeakMap();"
+    },
+    {
+      "file": "lib/util/formatSize.js",
+      "find": "const formatSize = (size) => {",
+      "replace": "const formatSize = (size) => {\n\t/** @type {number} */ const _b = 'bench_err'; void _b;"
+    },
+    {
+      "file": "lib/util/binarySearchBounds.js",
+      "find": "const compileSearch = (funcName, predicate, reversed, extraArgs, earlyOut) => {",
+      "replace": "const compileSearch = (funcName, predicate, reversed, extraArgs, earlyOut) => {\n\t/** @type {number} */ const _b = 'bench_err'; void _b;"
+    }
+  ],
+  "vscode": [
+    {
+      "file": "vs/workbench/contrib/accessibility/browser/accessibilityStatus.ts",
+      "find": "\t\tsuper();",
+      "replace": "\t\tsuper();\n\t\tconst _b: number = /* iter 1 */ 'bench_err'; void _b;"
+    }
+  ],
+  "supabase": [
+    {
+      "file": "apps/studio/data/__templates/keys.ts",
+      "find": "  list: (projectRef: string | undefined) => ['projects', projectRef, 'resources'] as const,",
+      "replace": "  list: (projectRef: string | undefined) => { const _b: number = /* iter 1 */ 'bench_err'; void _b; return ['projects', projectRef, 'resources'] as const },"
+    }
+  ],
+  "t3code": [
+    {
+      "file": "apps/server/src/assets/AssetAccess.ts",
+      "find": "function decodeRelativePath(value: string): string | null {",
+      "replace": "function decodeRelativePath(value: string): string | null {\n  const _b: number = /* iter 1 */ 'bench_err'; void _b;"
+    }
+  ]
+}
